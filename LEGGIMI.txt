@@ -1,4 +1,4 @@
-DROMAYA RAVNASH — 2.0, RC1 — CANDIDATA AL COLLAUDO (7 dicembre 2026)
+DROMAYA RAVNASH — 2.0, RC2 — CANDIDATA AL COLLAUDO (7 dicembre 2026)
 Base: repository 1.3.3. NON DISTRIBUIRE IN PRODUZIONE PRIMA DEL COLLAUDO.
 
 Creazionismo: funzioni 1.3.3 mantenute; ricerca universale nelle ricette,
@@ -61,3 +61,14 @@ nucleo; le immagini mancanti restano indisponibili fino al caricamento.
 Installazione: sostituire i quattro file nella radice GitHub, senza cambiare
 Apps Script, Firebase, proprietà, URL, o cartella assets. Collaudo online
 e offline ancora necessario; nessuna modifica dei dati.
+
+RC2 — 7 dicembre 2026
+- Correzione interattività stemmi: CSS e controlli tastiera/touch. Morker e Solaris conservano la ruota, le altre fazioni il dialogo.
+- Regolamento, taccuino, personaggio e archivio fonti dalla Home; aiuto uniforme, presentazione di Iulian nel dialogo, rimosso avatar fisso.
+- Indice regolamento organizzato in nove macrocategorie espandibili; ogni riferimento apre il PDF locale alla pagina indicata quando disponibile. Nessun PDF pubblicato nella repository. Dicerie importabili in locale, anche da Drive.
+- Impostazioni: profili di consultazione, dispositivi sotto l'account, tre aggiornamenti raggruppati e visibili secondo profilo; convertitore nella Borsa e nel Mercato. Il profilo non modifica le autorizzazioni. Consultatore: visuale semplice; Ricercatore e Sapiente: avanzata; selezioni personalizzate con Ricette/Ruota: avanzata.
+- Fonti in fondo alle schede lore; schizzi con maggior contrasto; bottoni coordinati; Carrello e toolbar uniformi; stemmi più centrali.
+- L'archivio delle fonti consente di importare i PDF ufficiali e le Dicerie per la consultazione offline. L'importazione è per dispositivo; il lettore del sistema può essere necessario su alcuni telefoni. Le nuove edizioni dei manuali e le nuove Dicerie richiedono una verifica editoriale prima di aggiornare indice e riassunti. Aggiorna libreria ricarica i dati lore pubblicati e, per l'amministratore, verifica le fonti remote.
+- Integrazione server facoltativa/separata: Libreria-Ravnash-RC2.gs.txt inserisce solo schede mancanti (50 iniziali + 18 nuove). Eseguire completaLibreriaRC2 dal progetto Apps Script già in uso. Non modifica i dati preesistenti, non richiede ridistribuzione, non va su GitHub. Archivi dell'esperienza di gioco senza fonti restano volutamente vuoti e aggiornabili.
+- URL Apps Script invariato; nessun cambio a Firebase, ai permessi o al manifest.
+- Verifiche locali: sintassi di tutti gli script, corrispondenza cache/versioni, validazione dati seed mediante mock. Collaudo visivo e autenticato ancora da effettuare sul dispositivo reale.

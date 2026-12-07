@@ -3,3 +3,36 @@
 .loreSearch200{width:min(94vw,530px);max-height:80vh;overflow:auto}.loreSearch200 input{width:100%}.loreSearch200 .action120{display:block;width:100%;text-align:left;margin:5px 0}#search200{min-width:34px;font-size:24px}.nav [hidden],.hero [hidden]{display:none!important}
 
 .loreSketch200{margin:14px auto;max-width:530px}.loreSketch200 img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid #a88c56}.loreSketch200 figcaption{font-size:12px;text-align:center;margin-top:5px}
+
+/* 2.0 RC2 — cohesive controls and usable heraldic navigation */
+#protectedApp button:not(.primary):not(.fav120):not(.loreSkip200):not(.ingredientClose111):not(.nav button){background-color:#293b3b;color:#efe4ca;border:1px solid #8c754a;border-radius:10px}
+#protectedApp button:not([disabled]):focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#protectedApp button[hidden],#protectedApp [hidden]{display:none!important}
+.hero .crest,.hero .sun{pointer-events:auto!important;cursor:pointer;touch-action:manipulation}
+.hero .crest img,.hero .sun img{pointer-events:none}
+.hero .c1,.hero .c3{left:10%!important}.hero .c2,.hero .c4{right:10%!important}
+.home101 .helpbar101{display:flex!important;position:relative;z-index:5;flex:none;padding:4px 12px 4px}
+.home101 .hero .homeHelp130{display:none}
+.hero .homeTools200{display:flex;position:absolute;bottom:12px;right:10px;left:10px;justify-content:center;gap:7px;flex-wrap:nowrap}
+.hero .homeTools200 button{width:40px;height:40px;min-width:0;min-height:40px;flex:0 1 40px;padding:5px}
+.hero .homeTools200 button svg{width:22px;height:22px}
+#search200{display:grid;place-items:center;width:34px;height:34px;padding:5px}
+.loreNode200{background:linear-gradient(155deg,#314543,#1b2c2d);border:1px solid #8c754a;border-radius:12px;color:#efe4ca;box-shadow:0 3px 9px #0005;width:22%;min-height:16%;font-size:clamp(9px,2.55cqw,14px);font-weight:600}
+.loreGlyph200{font-size:clamp(20px,6cqw,33px);color:var(--gold)}
+.loreRing200{margin:24px auto 36px;max-width:530px}
+.loreSketch200 img{filter:contrast(1.22) brightness(.88)}
+.equalActions200{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.equalActions200 button{width:100%;min-width:0;min-height:46px;padding:6px 3px;font-size:clamp(11px,3vw,14px);gap:4px}
+.equalActions200 svg{width:18px;height:18px}
+.source200{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border-top:1px solid #62573e;padding-top:9px;margin-top:12px;color:#b6b4a7}
+.source200 small{flex:1}
+.ruleMacro200 summary,.ruleSub200 summary,.ruleEntry200 summary{cursor:pointer;font-weight:650;color:#e7d1a1;padding:7px 0}
+.ruleSub200{margin:5px 0 10px;padding:0 8px;border-left:2px solid #8c754a}
+.ruleEntry200{margin:5px 0}.ruleEntry200 summary{font-size:14px;color:#efe4ca}
+.rulesScreen200 input,.rulesScreen200 select{margin:8px 0;width:100%}
+.characterAction200{display:flex;width:100%;margin:12px 0;min-height:54px}
+#viewSettings200 label{display:inline-flex;align-items:center;gap:6px;margin:7px 12px 7px 0}
+.update-tools111{margin-bottom:12px}
+#devicesPanel200{margin:10px 0;padding:10px}
+@media(max-width:370px){.hero .c1,.hero .c3{left:7%!important}.hero .c2,.hero .c4{right:7%!important}.hero .homeTools200{gap:5px}.hero .homeTools200 button{width:36px;height:36px;flex-basis:36px}}
+.sourceDialog200{width:min(94vw,550px);max-height:88vh;overflow:auto}.sourceDialog200 a{display:block;color:var(--gold);padding:8px 0}.sourceDialog200 input[type=file]{max-width:100%;display:block;margin:10px 0}.sourceDialog200 button{margin:4px}.sourceDialog200 .panel>strong{display:block}.sourceDialog200 p{font-size:13px}
