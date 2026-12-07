@@ -51,3 +51,13 @@ Revisione 17: allegati PDF, JPEG, PNG, WebP fino a 2 MB nelle sette sezioni Arch
 Revisione 18 / 2.0 RC1 — prima candidata al collaudo: profili, directory, amministrazione e audit instradati dal backend con controllo installazione; regole Firebase complete nel pacchetto server separato. Accessi diretti residui limitati al bootstrap del proprio account. Indice 388 riferimenti, metadati incantesimi, filtro costo, quiz iniziale. Installazione consolidata in Ravnash200.gs + sostituzione doPost + manifest + regole. Non è una release definitiva: consultare INSTALLAZIONE.txt del pacchetto server per le limitazioni e i controlli.
 
 RC1 configurata: URL nuova distribuzione ricevuto dal proprietario e inserito in auth.js. Non occorre modificare manualmente il codice. Verificare l’accesso e collaudare prima di aggiornare Firebase.
+
+RC1 fix 1 — 7 dicembre 2026: collegamento alla distribuzione Apps Script originale,
+verificata dal proprietario (2.0-RC1). Aggiornamento cache auth.js e service
+worker. Registrazione automatica una sola volta se il server non riconosce
+più l'installazione già salvata; rimane invariato il limite di quattro.
+Le immagini opzionali mancanti non bloccano l'installazione della cache del
+nucleo; le immagini mancanti restano indisponibili fino al caricamento.
+Installazione: sostituire i quattro file nella radice GitHub, senza cambiare
+Apps Script, Firebase, proprietà, URL, o cartella assets. Collaudo online
+e offline ancora necessario; nessuna modifica dei dati.
