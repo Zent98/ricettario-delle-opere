@@ -1,1 +1,53 @@
-Versione 0.12 - collaudo protetto. Mantenere ENABLE_WRITES=false. Nessun archivio privato incluso. Sincronizzazione inversa e campi derivati ancora da completare.
+DROMAYA RAVNASH — 2.0, RC1 — CANDIDATA AL COLLAUDO (7 dicembre 2026)
+Base: repository 1.3.3. NON DISTRIBUIRE IN PRODUZIONE PRIMA DEL COLLAUDO.
+
+Creazionismo: funzioni 1.3.3 mantenute; ricerca universale nelle ricette,
+Alium, ingredienti e mercato. Nuovi strumenti avanzati previsti per 2.1.
+Lore: ruote Solaris, Morker e Accademie; avatar con vignette e Salta, 40 pose e 12 schizzi;
+archivio autenticato, fonte e categoria, editor collaborativo, eliminazione
+amministrativa, coda offline, cronologia amministrativa, conflitti conservati e annullamento esplicito.
+Profili di consultazione personalizzabili, non autorizzazioni.
+Culto: schede iniziali curate nel pacchetto server privato.
+Server separato: Google Sheets, 50 schede iniziali, incluse tutte le nove Dicerie, controllo fonti e hash
+manuali, sincronizzazione Guida limitata a quattro sezioni mappate con anteprima e conferma, esportazione multiparagrafo a struttura invariata,
+registro e pannello di gestione di quattro installazioni per account per gli endpoint Apps Script.
+Nessun dato privato iniziale nel pacchetto frontend. Non caricare il server
+su GitHub Pages. Leggere le istruzioni di integrazione.
+
+Verifiche: test locali simulati per permessi, versioni, conflitti, retry,
+privacy, formule, eliminazione, dispositivi, isolamento account e offline.
+Sintassi verificata; nessun collaudo browser/live eseguito.
+Restano: verifica grafica delle 20 nuove pose e dei 12 schizzi integrati, contenuti estesi, verifica effettiva della Guida, compatibilità e collaudo reale iPhone/Android/PC, perimetro
+dispositivi anche per Firestore diretto, integrazione Apps Script reale.
+La cache offline non può essere revocata immediatamente senza connessione.
+Nessuna modifica alla versione pubblicata o alle fonti Google.
+
+Revisione 8: corretto lo Squarcio come dimensione parallela accessibile tramite varchi; sostituito lo schizzo e aggiornato il glossario.
+
+Revisione 9: indice offline dei Tomi I e II (1.3), ricerca per nome e categoria, riferimenti alle pagine PDF, costi PX indicativi. Indice parziale, non sostituisce i manuali; nessuna modifica alle regole.
+
+Incluso anche un primo indice degli incantesimi. Accesso da Impostazioni; grafica Home invariata.
+
+Revisione 10: filtro Litanie, pianificatore PX con abilità possedute e in progetto, saldo e memoria locale separata per account. I valori vanno verificati sul manuale; non è un validatore di prerequisiti.
+
+Ricerca universale estesa al regolamento; convertitore monetario offline in Mercato e Impostazioni.
+
+Revisione 11: confronto opere e abilità (PX e fonte), preventivi e margini per articoli del mercato, taccuino locale privato per account con diario, trame, progetti, esportazione/importazione JSON. Condivisione e sincronizzazione note non ancora implementate.
+
+Revisione 12: sincronizzazione manuale taccuino, visibilità privata/tutti/destinatari, archivio server separato privato, conflitti non sovrascritti automaticamente. Note ricevute online; nessuna promessa di revoca immediata per copie già scaricate.
+
+Revisione 13: ruota Archivio Ravnash (documenti, lettere, personaggi, ricerche, scoperte, teorie, misteri), accesso da Impostazioni, editor collaborativo e ricerca universale già esistente. Riconnessione taccuino aperto: tentativo automatico per note private, conferma manuale per condivisioni. Importazione automatica dei file Drive non ancora attiva.
+
+Collegamenti interni tra schede tramite [[id-scheda]], ricerca universale apre il risultato esatto, ultime consultazioni lore richiudibili nelle impostazioni.
+
+Revisione 14: sette cartelle Drive predisponibili tramite installaArchivioDrive200; sincronizzazione bidirezionale di Google Docs testuali esplicitamente marcati [APP], anteprima amministrativa, conflitti e revisioni protette. Non sincronizza automaticamente file non marcati, PDF o immagini; origini rimosse segnalate e da ritirare manualmente.
+
+Revisione 15: controllo orario dell’archivio Drive, import automatico delle sole schede già approvate e senza conflitti, ritiro non distruttivo delle fonti mancanti o riservate. Nuovi documenti ed esportazioni richiedono ancora conferma amministrativa. Nessuna modifica sul servizio operativo.
+
+Revisione 16: indice esteso al Tomo III, importazione locale dei tre PDF tramite IndexedDB e lettura interna con lettore nativo alternativo. I PDF non sono inclusi nel repository pubblico; importazione iniziale necessaria per dispositivo. Borsa migrata agli endpoint autenticati e vincolati alle installazioni, senza spostare dati Firestore. Applicare il blocco regole dedicato solo dopo collaudo e aggiornamento dei client. Profili, onboarding e amministrazione continuano a usare Firestore direttamente: il limite non è ancora universale.
+
+Revisione 17: allegati PDF, JPEG, PNG, WebP fino a 2 MB nelle sette sezioni Archivio Ravnash. Solo file Drive [APP] e versione verificata dall'amministratore; modifiche ai byte richiedono nuova approvazione. Lettura autenticata, anteprima interna e salvataggio manuale per consultazione offline. Nessun caricamento automatico dei binari, nessuna modifica automatica dei documenti originali.
+
+Revisione 18 / 2.0 RC1 — prima candidata al collaudo: profili, directory, amministrazione e audit instradati dal backend con controllo installazione; regole Firebase complete nel pacchetto server separato. Accessi diretti residui limitati al bootstrap del proprio account. Indice 388 riferimenti, metadati incantesimi, filtro costo, quiz iniziale. Installazione consolidata in Ravnash200.gs + sostituzione doPost + manifest + regole. Non è una release definitiva: consultare INSTALLAZIONE.txt del pacchetto server per le limitazioni e i controlli.
+
+RC1 configurata: URL nuova distribuzione ricevuto dal proprietario e inserito in auth.js. Non occorre modificare manualmente il codice. Verificare l’accesso e collaudare prima di aggiornare Firebase.
