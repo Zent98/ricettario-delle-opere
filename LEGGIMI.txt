@@ -83,3 +83,26 @@ RC3 — 8 dicembre 2026
 - Apps Script: Libreria-Ravnash-RC3.gs.txt sostituisce il precedente file RC2 NON ancora installato. Eseguire completaLibreriaRC3 una sola volta nel progetto già attivo. Non occorre una nuova distribuzione o modifica alle regole Firebase. Il file non deve essere caricato su GitHub.
 - Aggiornamento app: caricare i file del solo ZIP RC3 nella radice della repository; nessuna modifica alla cartella assets. Cache aggiornata a 200rc3. Nessun dato di gioco personale sovrascritto.
 - Collaudo: controlli JS, copertura abilità e geometria dei pulsanti; test sui dispositivi reali e disponibilità della mappa dopo approvazione ancora necessari.
+
+RC4 — 9 dicembre 2026
+- Ruote Morker, Solaris, Accademie e Archivio: altezza adattata allo spazio
+  residuo dello schermo, senza scorrimento. Indietro e ? sulla stessa riga
+  per ogni pagina di lore. Nessun cambiamento ai dati.
+- Caduti, Dispersi (incluso chi è tornato in carovana), In pellegrinaggio,
+  Colioni e altri elenchi riconoscibili: riquadri separati. Schemi gerarchici
+  per le schede note, ruoli e testo integrale consultabile; per nuove gerarchie
+  scrivere una riga per ruolo nel formato Livello N — Ruolo: descrizione.
+  Un testo non strutturabile resta consultabile senza inventare ranghi.
+- Ogni sezione informativa di lore, incluse le quattro Accademie, mostra
+  provvisoriamente uno dei 12 schizzi precedenti. Le nuove illustrazioni
+  saranno scelte dopo il riscontro sul catalogo e i riferimenti di stile.
+- Pulsanti Preferiti/Borsa/Carrello uniformi; in Impostazioni Carrello e
+  Borsa hanno uguale larghezza; rimosso l'accesso duplicato a Morker.
+- Preventivo e margine: ricerca per nome con selezione rapida e tendina
+  filtrabile; quantità e articolo già selezionato non vengono persi.
+- Guida Home ampliata per Carrello, Taccuino, Personaggio/PX e Archivio
+  delle fonti. Pulsanti del Taccuino uniformati alla grafica dell'app.
+- Installazione: estrarre ZIP RC4 e caricare i file nella radice di GitHub
+  sostituendo quelli omonimi; assets, Apps Script e Firebase invariati.
+- Test: sintassi JS, geometria e presenza dei file; verifica visiva e
+  funzionale sul telefono richiesta (browser locale non avviabile).

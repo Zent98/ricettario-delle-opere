@@ -76,3 +76,50 @@
 .loreRing200[data-wheel=morker] .loreCenter200{width:26%;aspect-ratio:0.69}
 .loreRing200[data-wheel=morker] .loreCenter200 img{transform:translateX(-7.2%)}
 .loreRing200[data-wheel=solaris] .loreCenter200{width:24%;aspect-ratio:0.56}
+
+/* RC4 — single-screen lore navigation and accessible structured records. */
+#protectedApp:not(:has(.lorePage204)) .loreBack204{display:none!important}
+#protectedApp:has(.lorePage204) .helpbar101{align-items:center;justify-content:space-between;gap:8px;padding:4px 12px}
+#protectedApp .helpbar101 .loreBack204{width:auto;height:34px;min-height:34px;min-width:0;margin:0 auto 0 0;padding:4px 12px;font-size:13px;font-weight:500;position:static}
+.lorePage204{padding-top:8px}
+.lorePage204>h1{margin-top:0}
+body:has(#protectedApp:not([hidden]) .loreWheelScreen204){height:100dvh;overflow:hidden}
+#protectedApp:has(.loreWheelScreen204){height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+#protectedApp:has(.loreWheelScreen204)>.top,#protectedApp:has(.loreWheelScreen204)>.nav,#protectedApp:has(.loreWheelScreen204)>.helpbar101{flex:none}
+#protectedApp:has(.loreWheelScreen204) #main{flex:1;min-height:0;overflow:hidden;padding:0;margin:0;display:flex;flex-direction:column}
+#protectedApp:has(.loreWheelScreen204) .foot{display:none!important}
+.loreWheelScreen204{box-sizing:border-box;flex:1;min-height:0;padding:4px 10px max(6px,env(safe-area-inset-bottom));display:flex;flex-direction:column;overflow:hidden}
+.loreWheelScreen204>h1{flex:none;font-size:clamp(20px,6.3vw,34px);line-height:1.13;margin:0 6px 6px;text-wrap:balance}
+.loreWheelScreen204 .loreRing200,.loreWheelScreen204 .loreRing200[data-wheel=morker]{flex:1;min-height:0;max-height:620px;width:100%;max-width:530px;aspect-ratio:auto;container-type:size;margin:auto;overflow:hidden}
+.loreWheelScreen204 .loreNode200{animation:none;min-height:0;max-height:none;gap:2px;box-shadow:none;padding:2px;border-radius:10px}
+.loreWheelScreen204 .loreGlyph200{font-size:var(--glyph204,20px)}
+.loreWheelScreen204 .loreNode200 span:last-child{overflow-wrap:normal;line-height:1.1}
+.loreWheelScreen204 .loreCenter200{width:24%;max-height:39%;height:39%;aspect-ratio:auto!important}
+.loreWheelScreen204 .loreCenter200 img{object-fit:contain}
+.memberList204{display:grid;gap:7px;margin:12px 0}
+.memberCard204{display:flex;flex-direction:column;gap:3px;padding:10px 12px;background:var(--card,#203232);border:1px solid #8c754a;border-radius:10px;overflow-wrap:anywhere}
+.memberCard204 strong{font-size:17px;color:var(--gold,#d6b779)}
+.memberAlias204,.memberNote204{font-size:13px}
+.memberNote204{color:var(--text,#efe4ca);font-style:italic}
+.hierarchy204{margin:12px 0}
+.hierarchyTier204{display:flex;gap:6px;justify-content:center;align-items:stretch}
+.hierarchyRole204{flex:1;min-width:0;max-width:260px;display:flex;flex-direction:column;gap:5px;border:1px solid #8c754a;border-radius:10px;padding:9px 5px;text-align:center;background:var(--card,#203232);overflow-wrap:anywhere}
+.hierarchyRole204 strong{color:var(--gold,#d6b779);font-size:clamp(12px,3.8vw,16px)}
+.hierarchyHolder204{font-size:clamp(11px,3.5vw,15px)}
+.hierarchyRole204 p{font-size:12px;line-height:1.35;margin:0}
+.hierarchyArrow204{text-align:center;color:var(--gold);font-size:24px;line-height:1.3}
+.hierarchySource204{margin-top:12px;font-size:13px}
+#protectedApp .equalActions200>button{height:46px!important;min-height:46px!important;max-height:none;align-self:stretch;margin:0!important;box-sizing:border-box}
+#protectedApp .settingsBagPair130{grid-template-columns:repeat(2,minmax(0,1fr))}
+#protectedApp .settingsBagPair130>button{height:46px;min-height:46px;margin:0}
+#protectedApp .notebook204 button{min-height:42px;padding:9px 14px;margin:4px 0}
+#protectedApp .notebook204>button,#protectedApp .notebook204 input[type=file]{width:100%;display:block}
+#protectedApp .notebook204 input[type=file]::file-selector-button{background:#293b3b;color:#efe4ca;border:1px solid #8c754a;border-radius:8px;padding:9px;margin-right:8px}
+#protectedApp .notebook204 h1{font-family:Georgia,serif;color:var(--gold)}
+#protectedApp .notebook204 .panel button{width:100%}
+#protectedApp .quoteMatches204{display:grid;gap:3px}
+#protectedApp dialog.loreSearch200 .quoteMatches204 button{min-height:36px;margin:0;font-size:13px;text-align:left;justify-content:flex-start}
+.loreWheelScreen204 .loreNode200.compact204{flex-direction:row;gap:2px}
+.loreWheelScreen204 .loreNode200.compact204 .loreGlyph200{font-size:clamp(10px,var(--glyph204,12px),16px)}
+.loreWheelScreen204 .loreNode200.compact204 span:last-child{min-width:0;overflow-wrap:anywhere}
+.memberCard204 .loreBody200{margin:0;font-weight:600;color:var(--gold)}
