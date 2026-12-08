@@ -46,7 +46,8 @@ function fitWheel204(ring){
  removal.observe(main,{childList:true});
 }
 const sketches204={"city":"morker-city","caravan":"morker-caravan","customs":"morker-lur","cult":"selis-flame","frontiers":"laboratory","energy":"alium","glossary":"squarcio","bestiary":"bestiary","institutions":"castle","clerics":"dogma-purpurea","atlas":"landscape","stories":"campfire","history":"morker-history","roles":"morker-roles","pilgrims":"morker-pilgrims","missing":"morker-missing","fallen":"morker-fallen","rumors":"dicerie","chronicles":"chronicles","traditions":"traditions","arms":"caserma-acciaio","magic":"loggia-cristallo","documents":"documents","letters":"letters","characters":"characters","research":"research","discoveries":"discoveries","theories":"theories","mysteries":"mysteries","luxia":"luxia","solcarune":"solcarune","rivargento":"rivargento"};
-const sketchSrc205=name=>'assets/sketch-'+name+'.webp?v=200rc6';
+const refreshedSketches206={"academy":"sketch-academy-9422e8ff74.webp","alium":"sketch-alium-9caa7f4b6c.webp","bestiary":"sketch-bestiary-1998d54aa7.webp","campfire":"sketch-campfire-7566e3b3e6.webp","castle":"sketch-castle-4a3b2d63cb.webp","laboratory":"sketch-laboratory-05f1b2a116.webp","landscape":"sketch-landscape-68cc47243b.webp","morker-caravan":"sketch-morker-caravan-750fce7992.webp","morker-city":"sketch-morker-city-435ef3c53f.webp","morker-lur":"sketch-morker-lur-d2b1c6156b.webp"};
+const sketchSrc205=name=>'assets/'+(refreshedSketches206[name]||'sketch-'+name+'.webp')+'?v=200rc61';
 // Reference diagrams paraphrase Tomo III, pp. 15, 16–17 and 19.
 const factionHierarchies205={
  luxia:{

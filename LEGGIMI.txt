@@ -133,3 +133,13 @@ RC6 — 9 dicembre 2026
 - Installazione: estrarre il solo ZIP GitHub RC6, caricare i file di radice
   in GitHub e le 33 immagini nella cartella assets esistente, sovrascrivendo
   gli omonimi. Non eliminare altri file. Nessuna modifica Apps Script o Firebase.
+
+RC6.1 — Correzione cache illustrazioni
+- Stessi 33 schizzi della RC6. I primi 10 utilizzano ora nomi univoci
+  derivati dal contenuto, per non riutilizzare le precedenti copie in cache.
+- Cache 200rc61; le altre 23 illustrazioni restano identiche alla RC6.
+- Installazione dopo RC6: caricare PRIMA i 10 file nuovi nella cartella
+  assets esistente. Poi caricare i cinque file di radice e attendere la
+  pubblicazione GitHub Pages; infine usare Aggiorna applicazione online.
+  Non eliminare le immagini precedenti né i dati dell'app.
+  Apps Script e Firebase invariati.
