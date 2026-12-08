@@ -106,3 +106,30 @@ RC4 — 9 dicembre 2026
   sostituendo quelli omonimi; assets, Apps Script e Firebase invariati.
 - Test: sintassi JS, geometria e presenza dei file; verifica visiva e
   funzionale sul telefono richiesta (browser locale non avviabile).
+
+RC5 — 9 dicembre 2026
+- Confermati integralmente i primi dieci schizzi della RC4; non vengono
+  sovrascritti. Nuova Fiamma di Selis e nuovo Squarcio (varco fra dimensioni).
+- Ventuno ulteriori illustrazioni dedicate: tutte le 32 sezioni informative
+  di lore hanno una risorsa distinta, comprese le quattro Accademie.
+  La vecchia illustrazione Accademia resta nel centro della ruota Accademie.
+  Gli schizzi sono originali interpretazioni artistiche, non fonti canoniche.
+- Gerarchie di Luxia (Tomo III p. 15), dei Solcarune (pp. 16–17) e di
+  Rivargento (p. 19) come schemi con competenze e relazioni esplicite;
+  non si presume subordinazione fra cariche con poteri distinti.
+  Schemi di riferimento del manuale, non contengono nomi attuali non verificati.
+  Le schede lore già salvate restano inalterate e si modificano come prima.
+- Cache 200rc5: tutti gli schizzi sono inclusi nella cache offline opzionale.
+- Installazione: estrarre ZIP, caricare i file di radice nella radice di
+  GitHub e le immagini contenute in assets nella cartella assets esistente.
+  Non cancellare assets. Nessuna modifica Apps Script o Firebase.
+
+RC6 — 9 dicembre 2026
+- Ridisegnati gli schizzi 01–10 per uniformare il tratto di grafite
+  a quello delle illustrazioni 11–33, che rimangono identiche alla RC5.
+- Tutte le modifiche RC4 e RC5, incluse le gerarchie delle tre fazioni,
+  restano comprese nella distribuzione cumulativa.
+- Cache 200rc6: rinnovo delle risorse offline senza modifiche ai dati.
+- Installazione: estrarre il solo ZIP GitHub RC6, caricare i file di radice
+  in GitHub e le 33 immagini nella cartella assets esistente, sovrascrivendo
+  gli omonimi. Non eliminare altri file. Nessuna modifica Apps Script o Firebase.

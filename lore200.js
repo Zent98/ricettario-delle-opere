@@ -20,7 +20,7 @@ function active(){return !document.querySelector('#protectedApp').hidden}
 function say(title,lines,more){if(!active()||document.querySelector('.tour102:not(.loreDialog200)'))return;dialog?.remove();let i=0;const d=el('div','tour102 loreDialog200');dialog=d;d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label',title);const close=()=>{d.remove();dialog=null};const skip=button('Salta',close);skip.className='loreSkip200';const img=el('img','lorePose200');img.alt='';const card=el('div','loreBubble200');const draw=()=>{img.src='assets/ravnash-guide-'+(21+(i+6)%20)+'.webp';card.replaceChildren(el('h2','',title),el('p','',lines[i]));let actions=el('div','loreActions200');if(i<lines.length-1)actions.append(button('Continua',()=>{i++;draw()}));else{actions.append(button('Esci',close));if(more)actions.append(button('Scopri di più',()=>{close();more()}))}card.append(actions)};d.append(skip,img,card);d.addEventListener('keydown',e=>{if(e.key==='Escape')close()});document.querySelector('#protectedApp').append(d);draw();skip.focus()}
 function back(){if(current==='academies')wheel('solaris',false);else if(parent&&topics[parent])wheel(parent,false);else switchTab('home')}
 function shell(title){document.querySelector('#protectedApp').classList.remove('home101');main.replaceChildren();let screen=el('section','screen loreScreen200 lorePage204');const bar=document.querySelector('.helpbar101');bar.querySelector('.loreBack204')?.remove();const b=button('← Indietro',back);b.classList.add('loreBack204');bar.prepend(b);document.querySelector('#sectionHelp101').hidden=false;screen.append(el('h1','h',title));main.append(screen);window.scrollTo(0,0);return screen}
-function wheel(key,animate=true){current=key;parent='';let screen=shell(names[key]);screen.classList.add('loreWheelScreen204');let ring=el('div','loreRing200'+(animate?' enter200':''));let center=el('div','loreCenter200');if(key==='academies'||key==='archive')center.textContent=names[key];else{let img=el('img');img.src='assets/'+key+'.png';img.alt=names[key];center.append(img)}ring.append(center);ring.dataset.wheel=key;const items=topics[key];items.forEach(([id,label,icon],i)=>{let a=-Math.PI/2+i*2*Math.PI/items.length;let b=button('',()=>id==='academies'?wheel(id):detail(key,id,label));b.className='loreNode200';b.style.setProperty('--x',Math.cos(a));b.style.setProperty('--y',Math.sin(a));let glyph=el('span','loreGlyph200');glyph.innerHTML=wheelIcon203(id);b.append(glyph,el('span','',label));ring.append(b)});screen.append(ring);fitWheel204(ring);if(!seen.has(key)){seen.add(key);setTimeout(()=>{if(current===key&&ring.isConnected)say(names[key],[intro[key]])},animate?550:0)}}
+function wheel(key,animate=true){current=key;parent='';let screen=shell(names[key]);screen.classList.add('loreWheelScreen204');let ring=el('div','loreRing200'+(animate?' enter200':''));let center=el('div','loreCenter200');if(key==='academies'){center.classList.add('academyCenter205');let img=el('img');img.src=sketchSrc205('academy');img.alt='Schizzo delle Accademie';center.append(img,el('span','academyCenterLabel205',names[key]))}else if(key==='archive')center.textContent=names[key];else{let img=el('img');img.src='assets/'+key+'.png';img.alt=names[key];center.append(img)}ring.append(center);ring.dataset.wheel=key;const items=topics[key];items.forEach(([id,label,icon],i)=>{let a=-Math.PI/2+i*2*Math.PI/items.length;let b=button('',()=>id==='academies'?wheel(id):detail(key,id,label));b.className='loreNode200';b.style.setProperty('--x',Math.cos(a));b.style.setProperty('--y',Math.sin(a));let glyph=el('span','loreGlyph200');glyph.innerHTML=wheelIcon203(id);b.append(glyph,el('span','',label));ring.append(b)});screen.append(ring);fitWheel204(ring);if(!seen.has(key)){seen.add(key);setTimeout(()=>{if(current===key&&ring.isConnected)say(names[key],[intro[key]])},animate?550:0)}}
 // Size the ring using the available space, not the viewport width alone.
 function fitWheel204(ring){
  const nodes=[...ring.querySelectorAll('.loreNode200')];
@@ -45,7 +45,56 @@ function fitWheel204(ring){
  const removal=new MutationObserver(()=>{if(!ring.isConnected){observer.disconnect();removal.disconnect()}});
  removal.observe(main,{childList:true});
 }
-const sketches204={city:'morker-city',caravan:'morker-caravan',customs:'morker-lur',cult:'selis-flame',frontiers:'laboratory',energy:'alium',glossary:'squarcio',bestiary:'bestiary',institutions:'castle',clerics:'academy',atlas:'landscape',stories:'campfire',history:'morker-city',roles:'morker-caravan',pilgrims:'landscape',missing:'morker-caravan',fallen:'campfire',rumors:'morker-lur',chronicles:'morker-lur',traditions:'campfire',arms:'academy',magic:'alium',documents:'morker-lur',letters:'morker-lur',characters:'morker-caravan',research:'laboratory',discoveries:'laboratory',theories:'laboratory',mysteries:'squarcio',luxia:'castle',solcarune:'landscape',rivargento:'castle'};
+const sketches204={"city":"morker-city","caravan":"morker-caravan","customs":"morker-lur","cult":"selis-flame","frontiers":"laboratory","energy":"alium","glossary":"squarcio","bestiary":"bestiary","institutions":"castle","clerics":"dogma-purpurea","atlas":"landscape","stories":"campfire","history":"morker-history","roles":"morker-roles","pilgrims":"morker-pilgrims","missing":"morker-missing","fallen":"morker-fallen","rumors":"dicerie","chronicles":"chronicles","traditions":"traditions","arms":"caserma-acciaio","magic":"loggia-cristallo","documents":"documents","letters":"letters","characters":"characters","research":"research","discoveries":"discoveries","theories":"theories","mysteries":"mysteries","luxia":"luxia","solcarune":"solcarune","rivargento":"rivargento"};
+const sketchSrc205=name=>'assets/sketch-'+name+'.webp?v=200rc6';
+// Reference diagrams paraphrase Tomo III, pp. 15, 16–17 and 19.
+const factionHierarchies205={
+ luxia:{
+  title:'Gerarchia di Luxia',source:'Tomo III — Fazioni: Luxia, p. 15',
+  intro:'Il Princeps è il capo della fazione. Le altre cariche hanno competenze distinte; le frecce indicano soltanto i rapporti descritti nel Tomo.',
+  groups:[
+   {label:'Vertice della fazione',roles:[['Princeps','Carica ereditaria; governa Luxia e può favorire alleanze politiche ed economiche tramite matrimoni.']]},
+   {label:'Protezione e comando militare',roles:[['Corpo Scelto','Soldati d’élite: proteggono il Princeps, svolgono missioni delicate e scelgono il prossimo Generale Legato.']]},
+   {link:'↓ scelta del Generale Legato da parte del Corpo Scelto',roles:[['Generale Legato','Comanda le armate di Luxia.']]},
+   {link:'↓ dipendenza diretta dal Generale Legato',roles:[['Agenti dell’Ordine','Militari in incognito, mantengono l’ordine sociale e rispondono al Generale Legato.']]},
+   {label:'Altre funzioni della fazione (senza subordinazione reciproca attestata)',roles:[['Primus','Selezionato attraverso prove di supremazia; guida i nobili durante le spedizioni lontano dal Regno.'],['Aruspice','Custode della divinazione; conduce rituali riservati a chi è ritenuto degno.']]}
+  ]},
+ solcarune:{
+  title:'Gerarchia dei Solcarune',source:'Tomo III — Fazioni: I Solcarune, pp. 16–17',
+  intro:'La società distingue leadership dei clan, comando militare, guida spirituale e prestigio runico. Non sono un’unica scala di grado.',
+  groups:[
+   {label:'Vertice',roles:[['Runvörd','Capo supremo, scelto secondo il volere divino; unisce i clan e decide in materia di pace e guerra.']]},
+   {label:'Organo collegiale',roles:[['Consiglio delle Rune','Riunisce il Runvörd, i capi clan più saggi, il Vördleder e il Völur; assume le decisioni fondamentali seguendo l’interpretazione runica.']]},
+   {label:'Cariche e responsabilità distinte',roles:[['Vörd','Nobili fondatori e capi dei clan; ne curano la guida morale e militare. Ogni Vörd è associato a una runa.'],['Vördleder','Comandante militare, scelto ogni anno mediante una competizione fra guerrieri.'],['Völur','Custodisce e interpreta le rune e guida le scelte spirituali.']]},
+   {label:'Prestigio nella Runa — scala sociale separata dalle cariche',roles:[['Runa Dorata','Massimo prestigio, riservato ai più valorosi.']]},
+   {link:'↓ grado inferiore di prestigio',roles:[['Runa Argentata','Riconoscimento per meriti eccezionali.']]},
+   {link:'↓ rango iniziale',roles:[['Runa di Ferro','Grado acquisito con l’età adulta, a dodici anni.']]},
+   {label:'Appartenenza ai clan',roles:[['Clan delle Ombre','Chi raggiunge la maggiore età senza scegliere una runa guida viene assegnato a questo clan privo di diritti.']]}
+  ]},
+ rivargento:{
+  title:'Gerarchia di Rivargento',source:'Tomo III — Fazioni: I Rivargento, p. 19',
+  intro:'La guida politica dell’Arconte si affianca al potere delle famiglie nobili e del Consiglio Velato. I mandati sono distinti.',
+  groups:[
+   {label:'Vertice del potere',roles:[['Arconte','Capo della fazione scelto dai Patriarchi.'],['Consiglio Velato','Maghi, mercanti e politici mascherati; orienta le decisioni della fazione tramite un controllo riservato.']]},
+   {label:'Potere delle famiglie nobiliari',roles:[['Patriarchi','Famiglie che detengono il potere economico e politico; scelgono l’Arconte.']]},
+   {label:'Mandato conferito dal Consiglio Velato',roles:[['Gran Provveditore','Sacerdote scelto dal Consiglio Velato; rappresenta Rivargento davanti al Culto e alle Accademie ed è il referente del Culto nella fazione.']]},
+   {label:'Comando militare temporaneo',roles:[['Patrizio','Nominato quando serve un capo d’armata; deve poter contare sul sostegno della maggioranza dei nobili per l’intero incarico.']]}
+  ]}
+};
+function factionHierarchy205(key){
+ const spec=factionHierarchies205[key];if(!spec)return null;
+ const panel=el('article','panel factionHierarchy205');panel.append(el('h2','h',spec.title),el('span','badge','Ufficiale · struttura del Tomo'),el('p','muted',spec.intro));
+ const wrap=el('div','hierarchy204');
+ for(const g of spec.groups){
+  if(g.link)wrap.append(el('p','factionRelation205',g.link));
+  if(g.label)wrap.append(el('h3','factionTierLabel205',g.label));
+  const row=el('div','hierarchyTier204');
+  for(const [name,desc] of g.roles){const node=el('div','hierarchyRole204');node.append(el('strong','',name),el('p','',desc));row.append(node)}
+  wrap.append(row);
+ }
+ panel.append(wrap);
+ const source=el('div','source200');source.append(el('small','muted','Fonte: '+spec.source),button('Consulta fonte',()=>window.openLoreSource200(spec.source)));panel.append(source);return panel;
+}
 function memberCards204(r){
  const title=r.title.toLowerCase(),body=String(r.body||'');
  if(!['fallen','missing','pilgrims'].includes(r.section)&&!/(^|\b)(colioni|membri|componenti|elenco (?:dei |delle )?(?:personaggi|membri|fratelli|sorelle))\b/i.test(title))return null;
@@ -85,7 +134,7 @@ function hierarchy204(r){
  const source=el('details','hierarchySource204');source.append(el('summary','','Testo integrale della scheda'),linkedBody200(b));wrap.append(source);return wrap;
 }
 function linkedBody200(body){const p=el('p','loreBody200');for(const part of String(body||'').split(/(\[\[[a-zA-Z0-9_-]{1,90}\]\])/g)){const match=/^\[\[([a-zA-Z0-9_-]{1,90})\]\]$/.exec(part);const r=match&&loreStore200.visible().find(x=>x.id===match[1]);if(r)p.append(button(r.title,()=>window.openLoreRecord200(r.id)));else p.append(document.createTextNode(part))}return p}
-function detail(group,id,label,focusId){current=id;parent=group;let screen=shell(label);if(id==='fallen')screen.append(el('p','loreMemorial200','Il loro ritorno a Morker continua con noi'));const sketch=sketches204[id]||'morker-lur';if(sketch){const fig=el('figure','loreSketch200');const img=el('img');img.src='assets/sketch-'+sketch+'.webp'+(sketch==='squarcio'?'?v=200rc4':'');img.alt='Schizzo illustrativo della sezione '+label;fig.append(img,el('figcaption','muted','Illustrazione interpretativa, non immagine ufficiale.'));screen.append(fig)}if(id==='city'){const map=window.morkerMapPanel203?.();if(map)screen.append(map)}const msg=el('p','muted');if(focusId)screen.append(button('Mostra tutta la sezione',()=>detail(group,id,label)));const list=el('div');screen.append(list);const attachments=window.attachmentsPanel200?.(id);if(attachments)screen.append(attachments);
+function detail(group,id,label,focusId){current=id;parent=group;let screen=shell(label);if(id==='fallen')screen.append(el('p','loreMemorial200','Il loro ritorno a Morker continua con noi'));const sketch=sketches204[id]||'morker-lur';if(sketch){const fig=el('figure','loreSketch200');const img=el('img');img.src=sketchSrc205(sketch);img.alt='Schizzo illustrativo della sezione '+label;fig.append(img,el('figcaption','muted','Illustrazione interpretativa, non immagine ufficiale.'));screen.append(fig)}if(id==='city'){const map=window.morkerMapPanel203?.();if(map)screen.append(map)}const msg=el('p','muted');if(focusId)screen.append(button('Mostra tutta la sezione',()=>detail(group,id,label)));const factionChart=factionHierarchy205(id);if(factionChart)screen.append(factionChart);const list=el('div');screen.append(list);const attachments=window.attachmentsPanel200?.(id);if(attachments)screen.append(attachments);
 const collab=['roles','pilgrims','missing','fallen','bestiary','stories','institutions','documents','letters','characters','research','discoveries','theories','mysteries'].includes(id);
 function canEdit(){return collab||window.loreAPI200?.editor()||window.loreAPI200?.admin()}
 function form(old){const d=el('div','panel');const title=el('input'),body=el('textarea'),source=el('input'),category=el('select');for(const x of ['Ufficiale','Scoperta in gioco','Tradizione della carovana','Testimonianza','Teoria','Confutata'].filter(x=>x!=='Ufficiale'||window.loreAPI200?.editor()||window.loreAPI200?.admin())){const o=el('option','',x);category.append(o)}title.placeholder='Titolo';title.maxLength=160;body.placeholder='Contenuto (per un nuovo schema: Livello 1 — Ruolo: descrizione, una riga per ruolo)';body.maxLength=12000;source.placeholder='Fonte';source.maxLength=500;for(const [n,label,v] of [[title,'Titolo',old?.title],[body,'Contenuto',old?.body],[source,'Fonte',old?.source],[category,'Categoria',old?.category]]){const l=el('label','',label);l.append(n);d.append(l);if(v)n.value=v}d.append(button('Annulla',()=>d.remove()),button('Salva modifica',async()=>{try{loreStore200.enqueue({section:id,title:title.value,body:body.value,source:source.value,category:category.value},old?.version||0,old?.id);d.remove();try{await loreStore200.flush()}catch(e){msg.textContent='Modifica in attesa: '+e.message}draw()}catch(e){msg.textContent=e.message}}));screen.append(d)}
