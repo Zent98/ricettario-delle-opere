@@ -36,3 +36,43 @@
 #devicesPanel200{margin:10px 0;padding:10px}
 @media(max-width:370px){.hero .c1,.hero .c3{left:7%!important}.hero .c2,.hero .c4{right:7%!important}.hero .homeTools200{gap:5px}.hero .homeTools200 button{width:36px;height:36px;flex-basis:36px}}
 .sourceDialog200{width:min(94vw,550px);max-height:88vh;overflow:auto}.sourceDialog200 a{display:block;color:var(--gold);padding:8px 0}.sourceDialog200 input[type=file]{max-width:100%;display:block;margin:10px 0}.sourceDialog200 button{margin:4px}.sourceDialog200 .panel>strong{display:block}.sourceDialog200 p{font-size:13px}
+
+/* RC3: dialogs inherit the same parchment/gold and teal theme, including light mode. */
+#protectedApp dialog.loreSearch200,#protectedApp dialog.sourceDialog200{
+ box-sizing:border-box;width:min(calc(100vw - 28px),550px);max-width:calc(100vw - 28px);max-height:85dvh;overflow-y:auto;overflow-x:hidden;margin:auto;padding:16px;border:1px solid var(--gold,#a88c56);border-radius:16px;background:var(--panel,#19282a);color:var(--text,#efe4ca);box-shadow:0 16px 48px #0007
+}
+#protectedApp dialog.loreSearch200::backdrop,#protectedApp dialog.sourceDialog200::backdrop{background:#071010b5}
+#protectedApp dialog.loreSearch200 h2,#protectedApp dialog.sourceDialog200 h2{font-family:Georgia,serif;color:var(--gold);font-size:clamp(21px,5.5vw,28px);margin:0 0 16px;line-height:1.2}
+#protectedApp dialog.loreSearch200 *,#protectedApp dialog.sourceDialog200 *{box-sizing:border-box;min-width:0;max-width:100%;overflow-wrap:anywhere}
+#protectedApp dialog.loreSearch200 label,#protectedApp dialog.sourceDialog200 label{display:block;margin:10px 0;font-size:14px}
+#protectedApp dialog.loreSearch200 input:not([type=checkbox]),#protectedApp dialog.loreSearch200 select,#protectedApp dialog.sourceDialog200 input{display:block;box-sizing:border-box;width:100%;max-width:100%;margin:7px 0;padding:10px;min-height:42px}
+#protectedApp dialog.loreSearch200 button,#protectedApp dialog.sourceDialog200 button{display:flex;width:100%;min-height:42px;align-items:center;justify-content:center;padding:9px 12px;margin:8px 0;text-align:center}
+#protectedApp dialog.loreSearch200 .checkRow203{display:flex;align-items:center;gap:9px}
+#protectedApp dialog.loreSearch200 input[type=checkbox],.pxOptions203 input[type=checkbox]{width:20px;height:20px;flex:0 0 auto;accent-color:#aa9058;margin:0}
+#protectedApp dialog.sourceDialog200 input[type=file]::file-selector-button,.morkerMap203 input[type=file]::file-selector-button{background:#293b3b;color:#efe4ca;border:1px solid #8c754a;border-radius:8px;padding:8px;margin-right:7px;cursor:pointer}
+#protectedApp dialog.loreSearch200 [role=status]{background:var(--card,#1b3030);border:1px solid #8c754a;border-radius:10px;padding:12px;line-height:1.5}
+.home101 .helpbar101{height:0!important;min-height:0!important;padding:0!important;margin:0!important;background:transparent!important;border:0!important;position:relative!important;overflow:visible!important;z-index:6}
+.home101 .helpbar101 button{position:absolute;right:12px;top:4px;width:36px;height:36px;margin:0}
+.loreRing200{aspect-ratio:1 / 1.48;width:100%;max-width:530px;margin:16px auto 30px;container-type:inline-size}
+.loreCenter200{width:24%;box-sizing:border-box;aspect-ratio:1/1;display:grid;place-items:center;padding:0;border:0;background:none}
+.loreCenter200 img{position:absolute;inset:0;width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;object-position:center}
+.loreNode200{left:calc(50% + var(--x)*40%);top:calc(50% + var(--y)*40.5%);width:19%;height:clamp(46px,15cqw,79px);min-height:0;max-height:none;box-sizing:border-box;padding:3px 2px;gap:4px;font-size:clamp(9px,2.55cqw,13px);line-height:1.12;overflow-wrap:normal;text-align:center}
+.loreGlyph200{font-size:clamp(18px,5.4cqw,29px);display:grid;place-items:center;flex:none}
+.loreGlyph200 svg{display:block}
+.loreRing200[data-wheel=morker] .loreNode200{width:23%;height:clamp(46px,16cqw,80px)}
+.pxGroup203 summary,.pxCard203 summary{cursor:pointer;color:var(--gold);font-weight:650;padding:7px 0}
+.pxGroup203 .pxGroup203{margin:9px 0;padding:10px}
+.pxCard203{margin:10px 0;padding:12px;overflow-wrap:anywhere}
+.pxCard203 details p,.ruleDescription203{line-height:1.5;white-space:normal}
+.pxOptions203{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pxOptions203 label{display:flex;align-items:center;gap:7px;margin:0;font-size:13px}
+.morkerMap203 img{display:block;width:100%;max-height:70vh;object-fit:contain;border-radius:10px}
+.morkerMap203 input{width:100%;margin:8px 0}
+
+.loreRing200[data-wheel=morker]{aspect-ratio:1 / 1.15}.loreRing200[data-wheel=solaris] .loreNode200{font-size:clamp(9px,2.45cqw,13px)}.loreRing200[data-wheel=solaris] .loreNode200 span:last-child{overflow-wrap:anywhere}
+@container (max-width:279px){.loreRing200[data-wheel=solaris] .loreNode200{width:17.5%;font-size:9px;animation:none}}
+/* The source Morker banner has extra transparent space on its left.
+   Align the visible shield, not the rectangular PNG bounds. */
+.loreRing200[data-wheel=morker] .loreCenter200{width:26%;aspect-ratio:0.69}
+.loreRing200[data-wheel=morker] .loreCenter200 img{transform:translateX(-7.2%)}
+.loreRing200[data-wheel=solaris] .loreCenter200{width:24%;aspect-ratio:0.56}

@@ -72,3 +72,14 @@ RC2 — 7 dicembre 2026
 - Integrazione server facoltativa/separata: Libreria-Ravnash-RC2.gs.txt inserisce solo schede mancanti (50 iniziali + 18 nuove). Eseguire completaLibreriaRC2 dal progetto Apps Script già in uso. Non modifica i dati preesistenti, non richiede ridistribuzione, non va su GitHub. Archivi dell'esperienza di gioco senza fonti restano volutamente vuoti e aggiornabili.
 - URL Apps Script invariato; nessun cambio a Firebase, ai permessi o al manifest.
 - Verifiche locali: sintassi di tutti gli script, corrispondenza cache/versioni, validazione dati seed mediante mock. Collaudo visivo e autenticato ancora da effettuare sul dispositivo reale.
+
+RC3 — 8 dicembre 2026
+- Home: solo il pulsante ? in sovrapposizione, senza fascia aggiuntiva; invariati stemmi, sfondo e accessi in basso.
+- Dialoghi archivio fonti, confronto opere/abilità, preventivo e convertitore: tema coordinato e ridimensionamento per telefono, campi e pulsanti uniformi.
+- Impostazioni: Guardiani di Morker apre la ruota partendo dalla Home; Indietro ritorna alla Home.
+- Ruote lore: stemmi centrati, icone vettoriali color oro, pulsanti distanziati con geometria ellittica adattiva.
+- Regolamento: effetti chiamate, estratti delle descrizioni e riferimenti ai Tomi originali. Pianificatore: 203 abilità (15 recuperate), divise nelle cinque tipologie generiche e nelle quattro Accademie, descrizioni apribili, chiavi dei dati locali invariate.
+- Mappa: copia compressa della mappa originale nell'archivio Drive privato, approvabile eseguendo completaLibreriaRC3; consultazione in Morker, download autenticato e copia offline per account, alternativa import manuale. Nessuna mappa privata nel repository.
+- Apps Script: Libreria-Ravnash-RC3.gs.txt sostituisce il precedente file RC2 NON ancora installato. Eseguire completaLibreriaRC3 una sola volta nel progetto già attivo. Non occorre una nuova distribuzione o modifica alle regole Firebase. Il file non deve essere caricato su GitHub.
+- Aggiornamento app: caricare i file del solo ZIP RC3 nella radice della repository; nessuna modifica alla cartella assets. Cache aggiornata a 200rc3. Nessun dato di gioco personale sovrascritto.
+- Collaudo: controlli JS, copertura abilità e geometria dei pulsanti; test sui dispositivi reali e disponibilità della mappa dopo approvazione ancora necessari.
