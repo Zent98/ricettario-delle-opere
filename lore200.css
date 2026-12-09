@@ -148,3 +148,38 @@ body:has(#protectedApp:not([hidden]) .loreWheelScreen204){height:100dvh;overflow
 
 /* RC7 device settings */
 .deviceRow207{display:grid;gap:6px;padding:12px;margin:8px 0;border:1px solid #8c754a;border-radius:10px;background:#1a2a2a}.deviceRow207 small{color:#d2c8a9}.deviceRow207 button{justify-self:start}
+
+/* RC7.1 — fixed tutorial layer; no movement or resize of the underlying app. */
+.guide208{position:fixed;inset:0;z-index:10000;background:#06101270;overflow:hidden;cursor:default}
+.guide208 .guideCard208,.guide208 .guideAvatar208,.guide208 .guidePointer208,.guide208 .guideHalo208{position:fixed;box-sizing:border-box}
+.guide208 .guideCard208{display:flex;flex-direction:column;gap:6px;min-width:0;min-height:0;padding:9px 10px;background:#fff2d5;color:#28221a;border:2px solid #b59557;border-radius:15px;box-shadow:0 6px 20px #0007;overflow:hidden;z-index:3;user-select:text;-webkit-user-select:text}
+.guide208 .guideHeader208{display:flex;align-items:center;gap:6px;flex:none;min-width:0;overflow:hidden;font:700 clamp(13px,3.8vw,16px)/1.2 system-ui}
+.guide208 .guidePortrait208{width:25px;height:29px;object-fit:contain;flex:none}
+.guide208 .guideText208{flex:1;min-height:0;margin:0;font:400 clamp(12px,3.4vw,15px)/1.34 system-ui;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text;text-align:left}
+.guide208 .guideFooter208{flex:none;display:flex;align-items:center;gap:4px;justify-content:flex-end;flex-wrap:wrap}
+.guide208 .guideCount208{margin-right:auto;font-size:10px;color:#765c34}
+.guide208 .guideControl208{font:600 12px/1.1 system-ui;padding:5px 8px;min-height:26px;border:1px solid #a88c56;border-radius:7px;background:#293b3b;color:#fff2d5;cursor:pointer}
+.guide208 .guideSkip208{background:transparent;color:#654a28}
+.guide208 .guideControl208:focus-visible{outline:2px solid #8b5c14;outline-offset:2px}
+.guide208 .guideAvatar208{object-fit:contain;object-position:center bottom;pointer-events:none;z-index:2;max-width:none;max-height:none}
+.guide208 .guideHalo208{border:2px solid #ffdc82;border-radius:10px;box-shadow:0 0 11px #ffdc8277;pointer-events:none;z-index:1}
+.guide208 .guidePointer208{background:#ffdc82;pointer-events:none;z-index:2;filter:drop-shadow(0 1px 3px #000)}
+.guidePointer208[data-dir=down]{clip-path:polygon(0 0,100% 0,50% 100%)}
+.guidePointer208[data-dir=up]{clip-path:polygon(50% 0,100% 100%,0 100%)}
+.guidePointer208[data-dir=right]{clip-path:polygon(0 0,100% 50%,0 100%)}
+.guidePointer208[data-dir=left]{clip-path:polygon(100% 0,0 50%,100% 100%)}
+.guide208.guideCompact208 .guideCard208{padding:5px;gap:3px;border-radius:10px}
+.guide208.guideCompact208 .guideHeader208{font-size:12px}
+.guide208.guideCompact208 .guideFooter208{gap:3px}
+.guide208.guideCompact208 .guideControl208{padding:4px 5px;font-size:10px;min-height:23px}
+.guide208.guideCompact208 .guidePortrait208{width:18px;height:21px}
+.guide208 [hidden]{display:none!important}
+.loreIntro208{margin:0 0 13px;padding:12px 14px;border:1px solid #8c754a;border-radius:12px;background:var(--panel,#19282a);color:var(--text,#efe4ca)}
+.loreIntro208 strong{color:var(--gold,#d6b779);font-size:15px}
+.loreIntro208 p{font-size:14px;line-height:1.45;margin:6px 0}
+.loreIntro208 .loreIntroActions208{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.guide208{overscroll-behavior:none}
+.guide208.guideNarrow208 .guideCount208{display:none}
+.guide208.guideNarrow208 .guideFooter208{flex-wrap:nowrap}
+.guide208.guideNarrow208 .guidePortrait208{display:none}
+.guide208.guideNarrow208 .guideHeader208 strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

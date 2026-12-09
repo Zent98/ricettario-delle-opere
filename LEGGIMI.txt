@@ -195,3 +195,32 @@ RC7 — 9 dicembre 2026 — accesso e sicurezza
   sintassi verificata, preservate tutte le immagini, i dati e i contenuti
   RC6.2. Browser reale non disponibile nell'ambiente di test; verifica
   autenticazione Google reale, Safari/iPhone, Android e PC ancora necessaria.
+
+2.0 RC7.1 — GUIDE CONTESTUALI (9 dicembre 2026)
+- La Home resta ferma: il tutorial non scorre e non ridisegna la pagina.
+  Vignetta e avatar sono posizionati nello spazio libero; quando non è
+  possibile disegnare una freccia senza sovrapposizioni si usa il contorno
+  dorato. Nei formati piccoli il testo della vignetta è scorrevole, senza
+  muovere la pagina. Con zoom estremo, se non c'è spazio sufficiente, la
+  guida si chiude invece di coprire i comandi.
+- Solaris e Morker: 2 vignette di ambientazione, poi una per ogni pulsante.
+  Accademie: introduzione e 4 vignette distinte. Archivio: introduzione e
+  una per ogni pulsante. Luxia, Solcarune e Rivargento conservano il loro
+  percorso preesistente (dialogo -> scheda), con 2 vignette dedicate a
+  ciascuna. Salta in questi tre dialoghi apre direttamente la scheda.
+  Il pulsante ? ripropone la guida della sezione corrente.
+- Tutte le 32 sezioni di lore hanno una breve introduzione, separata dai
+  contenuti aggiornabili e dalle fonti. Le indicazioni e Nuova scheda
+  dipendono dai permessi già previsti; non sono stati ampliati i diritti.
+  Modifica resta nella scheda interessata; si raggiunge subito il form.
+- Installazione su RC7: estrarre questo ZIP e caricare TUTTI gli otto file
+  nella radice di GitHub, sostituendo gli omonimi; guide208.js è nuovo.
+  Non creare cartelle e non ricaricare assets. Non modificare Apps Script
+  o Firebase per questo aggiornamento. Attendere GitHub Pages, quindi
+  usare Impostazioni -> Aggiorna applicazione online (cache 200rc71).
+  Se RC7 non è stata ancora installata sul backend, rimane necessario il
+  suo aggiornamento Apps Script indicato sopra; RC7.1 non lo sostituisce.
+- Test: 12 suite locali superate (incluse 312 simulazioni geometriche su
+  6 dimensioni, 32 introduzioni e controllo della cache). Sintassi JS e
+  riferimenti agli asset verificati. Non effettuato collaudo live su
+  smartphone o browser reale: ambiente privo dell'eseguibile Chromium.
