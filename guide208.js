@@ -18,84 +18,79 @@ function freeRects(bounds,obstacles){
  }
  return ret;
 }
-function arrowCandidates(target,bounds,blocks){
- if(!target||!intersects(target,bounds))return [];
- const x=(target.left+target.right)/2,y=(target.top+target.bottom)/2;
- const a=[['down',rect(x-9,target.top-26,x+9,target.top-4)],['up',rect(x-9,target.bottom+4,x+9,target.bottom+26)],['right',rect(target.left-26,y-9,target.left-4,y+9)],['left',rect(target.right+4,y-9,target.right+26,y+9)]];
- return a.filter(([,r])=>inside(r,bounds)&&!blocks.some(o=>intersects(o,r))).map(([dir,r])=>({dir,...r}));
+function arrowCandidates(target,bounds){
+ if(!target||!intersects(target,bounds))return [null];
+ const x=clamp((target.left+target.right)/2,bounds.left+12,bounds.right-12),y=clamp((target.top+target.bottom)/2,bounds.top+12,bounds.bottom-12);
+ const a=[['down',rect(x-13,target.top-39,x+13,target.top-5)],['up',rect(x-13,target.bottom+5,x+13,target.bottom+39)],['right',rect(target.left-39,y-13,target.left-5,y+13)],['left',rect(target.right+5,y-13,target.right+39,y+13)]];
+ return a.filter(([,r])=>inside(r,bounds)&&!intersects(r,target)).map(([dir,r])=>({dir,...r}));
 }
 function plan(bounds,obstacles,target){
- const blocks=obstacles.map(r=>pad(r,3));
- if(target&&!obstacles.some(r=>r===target||inside(target,r)))blocks.push(pad(target,3));
- const arrows=arrowCandidates(target,bounds,blocks);
- // A highlight alone is preferable to a pointer that would cover a button.
- const pointers=[...arrows,null];let best=null;
- for(const arrow of pointers){
-  const occupied=arrow?[...blocks,pad(arrow,3)]:blocks;
+ // Only the active target is protected. Other tiles may be covered.
+ const aw=Math.floor(Math.min(174,bounds.width*.45,bounds.height*.36)),ah=Math.round(aw*440/360),gap=14;
+ let best=null;
+ for(const arrow of arrowCandidates(target,bounds)){
+  const occupied=[...(target?[pad(target,4)]:[]),...(arrow?[pad(arrow,3)]:[])];
   for(const area of freeRects(bounds,occupied)){
-   const w=Math.min(430,area.width),h=Math.min(218,area.height);
-   const usableW=Math.min(330,w),usableH=Math.min(175,h);
-   const score=usableW*usableH*(w<140?.28:w<190?.72:1)*(h<62?.15:h<104?.58:1)+Math.min(w,430)*.4+h*.1+(arrow?1500:0);
-   if(best&&score<=best.score)continue;
-   const mid=target?(target.left+target.right)/2:(bounds.left+bounds.right)/2;
-   const l=clamp(mid-w/2,area.left,area.right-w);
-   const t=area.top+(area.height-h)*.16;
-   best={score,arrow,card:rect(l,t,l+w,t+h),occupied};
+   for(const side of ['above','left','right']){
+    const cw=Math.min(340,area.width-(side==='above'?0:aw+gap)),ch=Math.min(178,area.height-(side==='above'?ah+gap:0));
+    if(cw<145||ch<104||area.width<aw||area.height<ah)continue;
+    const w=side==='above'?Math.max(cw,aw):cw+aw+gap,h=side==='above'?ch+ah+gap:Math.max(ch,ah);
+    const tx=target?(target.left+target.right)/2:(bounds.left+bounds.right)/2,ty=target?(target.top+target.bottom)/2:(bounds.top+bounds.bottom)/2;
+    const x=clamp(tx-w/2,area.left,area.right-w),y=clamp(ty-h/2,area.top,area.bottom-h);
+    const card=side==='above'?rect(x+(w-cw)/2,y,x+(w+cw)/2,y+ch):rect(x+(side==='right'?aw+gap:0),y+(h-ch)/2,x+(side==='right'?aw+gap:0)+cw,y+(h+ch)/2);
+    const ax=side==='above'?x+(w-aw)/2:x+(side==='left'?cw+gap:0),ay=side==='above'?y+ch+gap:y+(h-ah)/2;
+    const avatar=rect(ax,ay,ax+aw,ay+ah);
+    const score=Math.min(cw,285)*Math.min(ch,155)-Math.hypot(x+w/2-tx,y+h/2-ty)*18+(side==='above'?1100:0);
+    if(!best||score>best.score)best={score,card,avatar,arrow,side};
+   }
   }
  }
- if(!best)return null;
- // Place the avatar in a genuinely separate free area; otherwise a small
- // illustration in the card is used, never a floating image over controls.
- let avatar=null,avatarScore=0;
- for(const area of freeRects(bounds,[...best.occupied,pad(best.card,5)])){
-  const h=Math.min(185,area.height,area.width*1.35),w=h/1.35;
-  if(h<65)continue;
-  const l=clamp(best.card.left-w-5,area.left,area.right-w);
-  const t=clamp(best.card.top,area.top,area.bottom-h);
-  const score=h*100-Math.hypot(l+w/2-(best.card.left+best.card.right)/2,t+h/2-(best.card.top+best.card.bottom)/2);
-  if(score>avatarScore){avatar=rect(l,t,l+w,t+h);avatarScore=score}
- }
- return {card:best.card,arrow:best.arrow,avatar};
+ return best;
 }
 const node=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt)n.textContent=txt;return n};
 const viewport=()=>{const v=window.visualViewport;return rect(8+(v?.offsetLeft||0),8+(v?.offsetTop||0),(v?.offsetLeft||0)+(v?.width||innerWidth)-8,(v?.offsetTop||0)+(v?.height||innerHeight)-8)};
 const fromEl=e=>{if(!e||!e.isConnected||e.hidden||!e.getClientRects().length)return null;const q=e.getBoundingClientRect();return q.width>0&&q.height>0?rect(q.left,q.top,q.right,q.bottom):null};
 function position(el,r){if(!r){el.hidden=true;return}el.hidden=false;Object.assign(el.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'})}
-function guided(steps,{title='Guida',finish=null,finishLabel='Termina',kind='home',pose=0,finishOnSkip=false}={}){
+function guided(steps,{title='Guida',finish=null,finishLabel='Termina',kind='home',pose=0,finishOnSkip=false,onClose=null}={}){
  if(!steps?.length||document.querySelector('.tour102')||document.querySelector('#protectedApp')?.hidden)return;
- const app=document.querySelector('#protectedApp'),activeBefore=document.activeElement,initialScreen=app?.querySelector('#main')?.firstElementChild;
+ const app=document.querySelector('#protectedApp'),activeBefore=document.activeElement;let initialScreen=app?.querySelector('#main')?.firstElementChild;
  const d=node('div','tour102 guide208');d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label',title);d.tabIndex=-1;
  const arrow=node('div','guidePointer208'),halo=node('div','guideHalo208');arrow.setAttribute('aria-hidden','true');halo.setAttribute('aria-hidden','true');
  const avatar=node('img','guideAvatar208');avatar.alt='';
- const card=node('div','guideCard208');const header=node('div','guideHeader208'),portrait=node('img','guidePortrait208');portrait.alt='';
- const h=node('strong');header.append(portrait,h);
+ const card=node('div','guideCard208');const header=node('div','guideHeader208');
+ const h=node('strong');header.append(h);
  const body=node('p','guideText208'),footer=node('div','guideFooter208');
  const counter=node('small','guideCount208'),prev=node('button','guideControl208','‹'),next=node('button','guideControl208','Avanti'),skip=node('button','guideControl208 guideSkip208','Salta');
  prev.type=next.type=skip.type='button';prev.setAttribute('aria-label','Vignetta precedente');next.setAttribute('aria-label','Avanti');footer.append(counter,prev,next,skip);card.append(header,body,footer);d.append(halo,arrow,avatar,card);
  document.body.append(d);let i=0,closed=false,frame=0;
- function close(){if(closed)return;closed=true;cancelAnimationFrame(frame);observer.disconnect();window.removeEventListener('resize',schedule);window.removeEventListener('scroll',schedule);window.visualViewport?.removeEventListener('resize',schedule);window.visualViewport?.removeEventListener('scroll',schedule);d.remove();if(activeBefore?.isConnected)activeBefore.focus({preventScroll:true})}
+ function close(){if(closed)return;closed=true;cancelAnimationFrame(frame);observer.disconnect();window.removeEventListener('resize',schedule);window.removeEventListener('scroll',schedule);window.visualViewport?.removeEventListener('resize',schedule);window.visualViewport?.removeEventListener('scroll',schedule);d.remove();if(activeBefore?.isConnected)activeBefore.focus({preventScroll:true});if(onClose)onClose()}
  function move(delta){if(delta===1&&i===steps.length-1){close();if(finish)finish();return}i=clamp(i+delta,0,steps.length-1);draw()}
  function layout(){
   if(closed)return;if(!app.isConnected||app.hidden){close();return}
-  const scope=kind==='home'?'.hero .crest,.hero .sun,.hero .homeTools200 button':kind==='wheel'?'.loreNode200':'.lorePage204 button,.lorePage204 input,.lorePage204 select,.lorePage204 textarea';
-  const obstacles=[...app.querySelectorAll('.top,.nav,.helpbar101 button,'+scope)].map(fromEl).filter(Boolean);
-  const bounds=viewport(),step=steps[i],target=step[0]?fromEl(app.querySelector(step[0])):null;
-  const p=plan(bounds,obstacles,target);
+  const obstacles=[];
+  const bounds=viewport(),step=steps[i],fallback=kind==='wheel'?'.loreCenter200':kind==='home'?'.hero-title':kind==='page'?'#main h1':'.lorePage204 h1';
+  const element=app.querySelector(step[0]||fallback);let target=fromEl(element);
+  if(!target||!intersects(target,bounds))target=fromEl(app.querySelector(fallback))||fromEl(app.querySelector('#sectionHelp101'));
+  if(!target||!intersects(target,bounds))target=fromEl(app.querySelector('#sectionHelp101'));
+  if(!target||!intersects(target,bounds))target=[...app.querySelectorAll('.nav button,.top button')].map(fromEl).find(r=>r&&inside(r,bounds))||null;
+  let p=target?plan(bounds,obstacles,target):null;
+  // A large content panel is represented by its heading/first meaningful control.
+  if(!p&&kind==='page'&&element){const anchor=element.querySelector('summary,h2,h3,h4,label,button');const r=fromEl(anchor);if(r&&inside(r,bounds)){const candidate=plan(bounds,obstacles,r);if(candidate){target=r;p=candidate}}}
   // On extreme zoom/split screens, do not cover a control just to fit a guide.
-  if(!p||p.card.width<130||p.card.height<78){close();if(finishOnSkip&&finish)finish();return}
+  if(!p){close();if(finishOnSkip&&finish)finish();return}
   position(halo,target&&inside(target,bounds)?pad(target,2):null);
   if(p.arrow){arrow.dataset.dir=p.arrow.dir;position(arrow,p.arrow)}else position(arrow,null);
-  position(card,p.card);position(avatar,p.avatar);portrait.hidden=!!p.avatar;
-  d.classList.toggle('guideCompact208',p.card.height<112||p.card.width<200);
+  position(card,p.card);position(avatar,p.avatar);d.dataset.side=p.side;
+  d.classList.toggle('guideCompact208',p.card.height<140||p.card.width<200);
   d.classList.toggle('guideNarrow208',p.card.width<180);
  }
  function schedule(){cancelAnimationFrame(frame);frame=requestAnimationFrame(layout)}
  function draw(){
-  const [selector,name,description]=steps[i];h.textContent=name;body.textContent=description;body.scrollTop=0;counter.textContent=(i+1)+'/'+steps.length;prev.hidden=i===0;next.textContent=i===steps.length-1?finishLabel:'Avanti';next.setAttribute('aria-label',next.textContent);
-  const src='assets/ravnash-guide-'+(1+(pose+i)%40)+'.webp';avatar.src=portrait.src=src;layout();
+  const [selector,name,description,prepare]=steps[i];if(prepare)prepare();initialScreen=app.querySelector('#main')?.firstElementChild;if((kind==='page'||kind==='section')&&selector){const target=app.querySelector(selector);const r=target?.getBoundingClientRect();if(r&&(r.top<8||r.bottom>innerHeight-8))target.scrollIntoView({block:'center',behavior:'instant'})}h.textContent=name;body.textContent=description;body.scrollTop=0;counter.textContent=(i+1)+'/'+steps.length;prev.hidden=true;next.textContent=i===steps.length-1?finishLabel:'Avanti';next.setAttribute('aria-label',next.textContent);
+  const src='assets/ravnash-guide-'+(1+(pose+i)%40)+'.webp';avatar.src=src;layout();
  }
  prev.onclick=e=>{e.stopPropagation();move(-1)};next.onclick=e=>{e.stopPropagation();move(1)};skip.onclick=e=>{e.stopPropagation();close();if(finishOnSkip&&finish)finish()};
- d.onclick=e=>{if(e.target===d||e.target===avatar||e.target===halo||e.target===arrow)move(1)};
+ d.onclick=e=>{if(e.target===d||e.target===avatar||e.target===halo||e.target===arrow||e.target===h)move(1)};
  // Keep gestures on the tutorial, not on the screen beneath it. Only the text can scroll.
  for(const event of ['touchmove','wheel'])d.addEventListener(event,e=>{if(!body.contains(e.target))e.preventDefault()},{passive:false});
  d.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();close()}else if(e.key==='ArrowRight'){e.preventDefault();move(1)}else if(e.key==='ArrowLeft'){e.preventDefault();move(-1)}else if(e.key==='Tab'){const buttons=[...footer.querySelectorAll('button:not([hidden])')];const n=buttons.indexOf(document.activeElement);e.preventDefault();(buttons[(n+(e.shiftKey?-1:1)+buttons.length)%buttons.length]||next).focus({preventScroll:true})}};

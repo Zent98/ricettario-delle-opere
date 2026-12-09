@@ -183,3 +183,31 @@ body:has(#protectedApp:not([hidden]) .loreWheelScreen204){height:100dvh;overflow
 .guide208.guideNarrow208 .guideFooter208{flex-wrap:nowrap}
 .guide208.guideNarrow208 .guidePortrait208{display:none}
 .guide208.guideNarrow208 .guideHeader208 strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* RC7.2: stable full-size avatar adjacent to a genuine speech bubble. */
+.guide208 .guideCard208{overflow:visible;gap:5px;border-radius:17px;padding:9px 10px;box-shadow:0 6px 20px #0008}
+.guide208 .guideCard208::after{content:'';position:absolute;width:0;height:0;border:7px solid transparent;pointer-events:none}
+.guide208[data-side=above] .guideCard208::after{bottom:-13px;left:calc(50% - 7px);border-top-color:#fff2d5}
+.guide208[data-side=left] .guideCard208::after{right:-13px;top:calc(50% - 7px);border-left-color:#fff2d5}
+.guide208[data-side=right] .guideCard208::after{left:-13px;top:calc(50% - 7px);border-right-color:#fff2d5}
+.guide208 .guideFooter208{flex-wrap:nowrap;gap:5px}
+.guide208 .guideControl208{min-height:28px;padding:5px 7px;white-space:nowrap}
+.guide208.guideCompact208 .guideCard208{padding:7px;gap:4px}
+.guide208.guideCompact208 .guideControl208{min-height:25px;padding:4px 5px}
+.guide208 .guidePointer208{background:#ffdf77;filter:drop-shadow(0 0 3px #201500);z-index:4}
+.guide208 .guideHeader208 strong{white-space:normal;overflow-wrap:anywhere}
+/* Private feature suggestions */
+.featureSettings208{margin:10px 0;border:1px solid #8c754a;border-radius:10px;background:#293b3b;color:#efe4ca}
+.featureSettings208>summary{cursor:pointer;padding:12px 14px;font-weight:600;list-style-position:inside}
+.featureContent208{padding:0 12px 12px;display:grid;gap:8px}
+.featureContent208 form{display:grid;gap:9px}
+.featureContent208 input,.featureContent208 textarea{box-sizing:border-box;width:100%;min-width:0}
+.featureContent208 textarea{min-height:110px;resize:vertical}
+.featureContent208 h3{margin:8px 0 0;color:#e3c78e}
+.featureEntry208{border:1px solid #8c754a;border-radius:10px;padding:10px;margin:6px 0;background:#19282a}
+.featureEntry208 summary{cursor:pointer;font-weight:600;overflow-wrap:anywhere}
+.featureEntry208 small{display:block;color:#c9b991;margin:8px 0;overflow-wrap:anywhere}
+.featureBody208{white-space:pre-wrap;overflow-wrap:anywhere}
+.featureBadge208{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:50%;background:#a13b2e;color:#fff4dc;font-weight:800;font-size:13px;margin-left:7px;vertical-align:middle}
+.nav [data-tab=settings]{position:relative}
+.nav .featureBadge208{position:absolute;top:3px;right:4px;margin:0}

@@ -224,3 +224,40 @@ RC7 — 9 dicembre 2026 — accesso e sicurezza
   6 dimensioni, 32 introduzioni e controllo della cache). Sintassi JS e
   riferimenti agli asset verificati. Non effettuato collaudo live su
   smartphone o browser reale: ambiente privo dell'eseguibile Chromium.
+
+2.0 RC7.2 — TUTORIAL E SUGGERIMENTI (9 dicembre 2026)
+- La Home resta immobile. Tutti i tutorial usano una vignetta sopra o
+  a fianco all'avatar; dimensioni dell'avatar costanti per ogni viewport.
+  La freccia dorata e il contorno evidenziano il solo bersaglio corrente.
+  Vignetta e avatar possono coprire i comandi NON in spiegazione.
+  Avanti e Salta nella vignetta; Scopri di più quando previsto.
+  Su pagine scorrevoli diverse dalla Home la guida può raggiungere il
+  controllo fuori schermo. In condizioni estreme di zoom/spazio, se
+  nessuna disposizione sicura è possibile, il tutorial si interrompe.
+- Le 32 mini-informative di lore non sono più testi fissi: compaiono
+  come dialoghi dell'avatar alla prima apertura della sezione nella
+  sessione, e premendo ?. Nuova scheda resta accessibile ai soli ruoli
+  già autorizzati. Restano le guide specifiche delle ruote/fazioni.
+- Impostazioni > Consiglia una feature, sopra Esci: titolo (100 caratteri)
+  e descrizione (2000). Tutti gli utenti autorizzati possono inviare;
+  solo l'amministratore può leggere l'elenco, aprire le voci e segnarle
+  come lette. Il ! compare sul pulsante Impostazioni e sulla voce finché
+  restano suggerimenti non letti. Controllo online all'ingresso e ogni
+  3 minuti, con aggiornamento manuale nell'elenco. Invio solo online.
+  Le richieste sono salvate in un foglio privato separato (creato al
+  primo invio); nome/account del mittente e data sono attribuiti dal
+  backend. Nessuna condivisione automatica e nessuna nuova regola Firebase.
+- INSTALLAZIONE: prima sostituire integralmente il file Apps Script
+  Lore200 (o Ravnash200, se così denominato) con Lore200-RC7.2.gs.txt,
+  mantenendo Codice.gs, LibreriaRC3, manifest, proprietà e tutti i dati.
+  Salvare e distribuire una nuova versione della distribuzione esistente
+  mantenendo lo stesso URL /exec. Nessuna funzione installazione da
+  eseguire. Il doGet può mostrare RC1 (codice storico invariato).
+  Poi caricare i nove file del pacchetto GitHub nella radice; nessun asset
+  da ricaricare. Aggiorna applicazione online (cache 200rc72).
+- Test automatici: 13 suite locali, 468 configurazioni di ingombro su
+  9 viewport, freccia obbligatoria per il bersaglio, dimensioni avatar
+  costanti, nessuna collisione con il bersaglio né fra i tre elementi.
+  Verificati lato server permessi, dispositivi, deduplicazione, privacy,
+  scritture, sicurezza delle celle e lettura dei suggerimenti.
+  Collaudo su browser fisico e servizi live non effettuato.
