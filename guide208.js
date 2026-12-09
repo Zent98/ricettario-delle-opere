@@ -24,15 +24,27 @@ function arrowCandidates(target,bounds){
  const a=[['down',rect(x-13,target.top-39,x+13,target.top-5)],['up',rect(x-13,target.bottom+5,x+13,target.bottom+39)],['right',rect(target.left-39,y-13,target.left-5,y+13)],['left',rect(target.right+5,y-13,target.right+39,y+13)]];
  return a.filter(([,r])=>inside(r,bounds)&&!intersects(r,target)).map(([dir,r])=>({dir,...r}));
 }
-function plan(bounds,obstacles,target){
+function avatarSize(w,h){const aw=Math.floor(Math.min(188,w*.43,w>h?h*.30:188));return {aw,ah:Math.round(aw*440/360)}}
+function splitSteps(steps){
+ return steps.flatMap(([selector,title,description,prepare])=>{
+  const words=String(description||'').trim().split(/\s+/),parts=[];let chunk='';
+  for(const word of words){if(chunk&&(chunk.length+word.length+1>132||(chunk.length>=65&&/[.!?]$/.test(chunk)))){parts.push(chunk);chunk=''}chunk+=(chunk?' ':'')+word}
+  if(chunk||!parts.length)parts.push(chunk);
+  return parts.map((part,i)=>[selector,title,part,i===0?prepare:undefined]);
+ });
+}
+function plan(bounds,obstacles,target,options={}){
  // Only the active target is protected. Other tiles may be covered.
- const aw=Math.floor(Math.min(174,bounds.width*.45,bounds.height*.36)),ah=Math.round(aw*440/360),gap=14;
+ const {aw,ah}=options.avatar||avatarSize(bounds.width,bounds.height),gap=12;
+ const length=(options.body||"").length, title=(options.title||"").length, preferred=Math.min(250,Math.max(164,150+length*.68,title*7+20));
  let best=null;
  for(const arrow of arrowCandidates(target,bounds)){
   const occupied=[...(target?[pad(target,4)]:[]),...(arrow?[pad(arrow,3)]:[])];
   for(const area of freeRects(bounds,occupied)){
    for(const side of ['above','left','right']){
-    const cw=Math.min(340,area.width-(side==='above'?0:aw+gap)),ch=Math.min(178,area.height-(side==='above'?ah+gap:0));
+    const cw=Math.min(preferred,area.width-(side==='above'?0:aw+gap));
+    const desiredH= Math.max(104, 55+Math.ceil(Math.max(1,length)/Math.max(1,(cw-20)/7))*18+Math.ceil(Math.max(1,title)/Math.max(1,(cw-20)/8))*17);
+    const ch=Math.min(desiredH,area.height-(side==='above'?ah+gap:0));
     if(cw<145||ch<104||area.width<aw||area.height<ah)continue;
     const w=side==='above'?Math.max(cw,aw):cw+aw+gap,h=side==='above'?ch+ah+gap:Math.max(ch,ah);
     const tx=target?(target.left+target.right)/2:(bounds.left+bounds.right)/2,ty=target?(target.top+target.bottom)/2:(bounds.top+bounds.bottom)/2;
@@ -40,7 +52,7 @@ function plan(bounds,obstacles,target){
     const card=side==='above'?rect(x+(w-cw)/2,y,x+(w+cw)/2,y+ch):rect(x+(side==='right'?aw+gap:0),y+(h-ch)/2,x+(side==='right'?aw+gap:0)+cw,y+(h+ch)/2);
     const ax=side==='above'?x+(w-aw)/2:x+(side==='left'?cw+gap:0),ay=side==='above'?y+ch+gap:y+(h-ah)/2;
     const avatar=rect(ax,ay,ax+aw,ay+ah);
-    const score=Math.min(cw,285)*Math.min(ch,155)-Math.hypot(x+w/2-tx,y+h/2-ty)*18+(side==='above'?1100:0);
+    const score= -(desiredH-ch)*100-(preferred-cw)*18-Math.hypot(x+w/2-tx,y+h/2-ty)*1.5+(side!=='above'&&length<95?260:0);
     if(!best||score>best.score)best={score,card,avatar,arrow,side};
    }
   }
@@ -53,6 +65,8 @@ const fromEl=e=>{if(!e||!e.isConnected||e.hidden||!e.getClientRects().length)ret
 function position(el,r){if(!r){el.hidden=true;return}el.hidden=false;Object.assign(el.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'})}
 function guided(steps,{title='Guida',finish=null,finishLabel='Termina',kind='home',pose=0,finishOnSkip=false,onClose=null}={}){
  if(!steps?.length||document.querySelector('.tour102')||document.querySelector('#protectedApp')?.hidden)return;
+ steps=splitSteps(steps);
+ const stableAvatar=avatarSize(document.documentElement.clientWidth-16,window.screen?.height-16||innerHeight-16);
  const app=document.querySelector('#protectedApp'),activeBefore=document.activeElement;let initialScreen=app?.querySelector('#main')?.firstElementChild;
  const d=node('div','tour102 guide208');d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label',title);d.tabIndex=-1;
  const arrow=node('div','guidePointer208'),halo=node('div','guideHalo208');arrow.setAttribute('aria-hidden','true');halo.setAttribute('aria-hidden','true');
@@ -68,14 +82,14 @@ function guided(steps,{title='Guida',finish=null,finishLabel='Termina',kind='hom
  function layout(){
   if(closed)return;if(!app.isConnected||app.hidden){close();return}
   const obstacles=[];
-  const bounds=viewport(),step=steps[i],fallback=kind==='wheel'?'.loreCenter200':kind==='home'?'.hero-title':kind==='page'?'#main h1':'.lorePage204 h1';
+  const bounds=viewport(),step=steps[i],options={body:step[2],title:step[1],avatar:stableAvatar},fallback=kind==='wheel'?'.loreCenter200':kind==='home'?'.hero-title':kind==='page'?'#main h1':'.lorePage204 h1';
   const element=app.querySelector(step[0]||fallback);let target=fromEl(element);
   if(!target||!intersects(target,bounds))target=fromEl(app.querySelector(fallback))||fromEl(app.querySelector('#sectionHelp101'));
   if(!target||!intersects(target,bounds))target=fromEl(app.querySelector('#sectionHelp101'));
   if(!target||!intersects(target,bounds))target=[...app.querySelectorAll('.nav button,.top button')].map(fromEl).find(r=>r&&inside(r,bounds))||null;
-  let p=target?plan(bounds,obstacles,target):null;
+  let p=target?plan(bounds,obstacles,target,options):null;
   // A large content panel is represented by its heading/first meaningful control.
-  if(!p&&kind==='page'&&element){const anchor=element.querySelector('summary,h2,h3,h4,label,button');const r=fromEl(anchor);if(r&&inside(r,bounds)){const candidate=plan(bounds,obstacles,r);if(candidate){target=r;p=candidate}}}
+  if(!p&&kind==='page'&&element){const anchor=element.querySelector('summary,h2,h3,h4,label,button');const r=fromEl(anchor);if(r&&inside(r,bounds)){const candidate=plan(bounds,obstacles,r,options);if(candidate){target=r;p=candidate}}}
   // On extreme zoom/split screens, do not cover a control just to fit a guide.
   if(!p){close();if(finishOnSkip&&finish)finish();return}
   position(halo,target&&inside(target,bounds)?pad(target,2):null);
@@ -99,5 +113,5 @@ function guided(steps,{title='Guida',finish=null,finishLabel='Termina',kind='hom
  window.addEventListener('resize',schedule);window.addEventListener('scroll',schedule,{passive:true});window.visualViewport?.addEventListener('resize',schedule);window.visualViewport?.addEventListener('scroll',schedule);
  draw();if(!closed)next.focus({preventScroll:true});
 }
-window.guide208={open:guided,plan};
+window.guide208={open:guided,plan,avatarSize,splitSteps};
 })();

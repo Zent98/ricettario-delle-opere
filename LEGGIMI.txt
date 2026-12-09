@@ -261,3 +261,19 @@ RC7 — 9 dicembre 2026 — accesso e sicurezza
   Verificati lato server permessi, dispositivi, deduplicazione, privacy,
   scritture, sicurezza delle celle e lettura dei suggerimenti.
   Collaudo su browser fisico e servizi live non effettuato.
+
+2.0 RC7.3 — VIGNETTE COMPATTE E AVVIO RAPIDO (9 dicembre 2026)
+- Le guide delle ruote e delle schede lore si aprono esclusivamente con ?.
+- Dialoghi suddivisi in vignette brevi, con posizione laterale o superiore
+  calcolata evitando il bersaglio e la freccia; avatar di dimensione uniforme.
+- I due stemmi dei Guardiani e della Dromaya sono indicati separatamente.
+- Su dispositivi ricordati con sessione Firebase ripristinata e archivio locale
+  valido, la Home si apre senza attendere la verifica remota. Durante la verifica
+  è attiva la consultazione locale; scritture remote e operazioni amministrative
+  restano bloccate. Revoca o rifiuto del server bloccano l'accesso; non si
+  rimuovono i controlli di sicurezza. Primo accesso e cache scaduta richiedono rete.
+- Aggiornare SOLO i nove file del pacchetto GitHub, senza toccare assets,
+  Apps Script o Firebase. Presuppone RC7.2 installata anche lato server
+  per la funzione Consiglia una feature. Cache: 200rc73.
+- Collaudo: chiudere e riaprire l'app online su dispositivo ricordato, verificare
+  le guide con ?, controllare le due frecce distinte, testare revoca e offline.
