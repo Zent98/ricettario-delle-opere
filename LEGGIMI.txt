@@ -277,3 +277,9 @@ RC7 — 9 dicembre 2026 — accesso e sicurezza
   per la funzione Consiglia una feature. Cache: 200rc73.
 - Collaudo: chiudere e riaprire l'app online su dispositivo ricordato, verificare
   le guide con ?, controllare le due frecce distinte, testare revoca e offline.
+
+
+2.0 RC7.4 — EFFETTO DORATO AL TOCCO
+- Ripristinato lo sbrilluccichio dei dialoghi ed esteso ai tocchi/click in tutta l'interfaccia web, anche offline. Non intercetta i comandi e non modifica il tutorial. Rispetta la preferenza di movimento ridotto. Non riguarda finestre esterne o controlli nativi del sistema.
+- Pacchetto cumulativo RC7.3: nove file nella radice GitHub; nessuna modifica a Firebase, Apps Script o assets. Richiede il server RC7.2. Cache 200rc74.
+- Verifica sul telefono: toccare Home, pulsanti, dialoghi e campi; controllare che l'effetto non impedisca le azioni.
