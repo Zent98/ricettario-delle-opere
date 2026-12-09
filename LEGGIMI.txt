@@ -143,3 +143,16 @@ RC6.1 — Correzione cache illustrazioni
   pubblicazione GitHub Pages; infine usare Aggiorna applicazione online.
   Non eliminare le immagini precedenti né i dati dell'app.
   Apps Script e Firebase invariati.
+
+RC6.2 — 9 dicembre 2026
+- Ruota Morker: stemmi dei Guardiani e della Dromaya Ravnash affiancati.
+- Schema delle gerarchie dei Guardiani, storico e tuttora vigente: Taishar,
+  Shefy, capo spedizione, nobili. Gessan in funzione culturale distinta.
+  Baruvan è il nome del nobile della Dromaya, non una carica ulteriore;
+  Mega Baruvan se è anche capo spedizione. Fonte: Tomo III p. 21 e
+  precisazioni della Dromaya. Le schede originali restano consultabili;
+  non si sovrascrivono dati della libreria, titolari e appartenenze.
+- Conservate tutte le correzioni RC6.1 e le 33 illustrazioni.
+- Installazione: caricare il nuovo stemma (e gli schizzi RC6.1 se non
+  ancora presenti) nella cartella assets, poi sostituire i file di radice.
+  Nessuna modifica ad Apps Script o Firebase. Aggiorna applicazione online.

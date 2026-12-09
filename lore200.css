@@ -133,3 +133,15 @@ body:has(#protectedApp:not([hidden]) .loreWheelScreen204){height:100dvh;overflow
 .loreWheelScreen204 .loreCenter200.academyCenter205{width:26%;height:34%;max-height:34%;border-radius:8px;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden}
 .loreWheelScreen204 .loreCenter200.academyCenter205 img{position:relative;width:100%;height:100%;min-height:0;border-radius:8px}
 .academyCenterLabel205{font-size:clamp(10px,2.4vw,14px);color:var(--gold);line-height:1.1}
+
+/* RC6.2: due stemmi affiancati, senza interferire con i pulsanti della ruota. */
+.loreWheelScreen204 .loreRing200[data-wheel=morker] .morkerCenter207{width:44%;height:28%;max-height:28%;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:4%;border:0;background:transparent}
+.loreWheelScreen204 .loreRing200[data-wheel=morker] .morkerCenter207 img{position:relative;inset:auto;flex:0 1 48%;width:48%;max-width:48%;height:100%;object-fit:contain;transform:none;min-width:0}
+.loreWheelScreen204 .loreRing200[data-wheel=morker] .morkerCenter207 .morkerGuard207{transform:translateX(-6%)}
+.morkerHierarchy207 .hierarchyRole204{max-width:100%;padding:11px 9px}
+.morkerHierarchy207 .hierarchyRole204 p{font-size:13px;line-height:1.45}
+.morkerBaruvan207{display:grid;gap:5px;margin:8px 0 0;padding:9px;border:1px solid #a88c56;border-radius:8px;background:#19282a}
+.morkerMega207{display:block;color:var(--gold,#d6b779);font-size:12px;line-height:1.45}
+.morkerSource207{font-size:12px;line-height:1.45;color:var(--muted,#b4bdb4)}
+
+@media (min-width:330px){.morkerBaruvan207{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);column-gap:9px;text-align:left}.morkerBaruvan207>strong,.morkerBaruvan207>p{grid-column:1}.morkerBaruvan207 .morkerMega207{grid-column:2;grid-row:1 / span 2;align-self:center;border-left:1px solid #8c754a;padding-left:9px}}
