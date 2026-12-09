@@ -156,3 +156,42 @@ RC6.2 — 9 dicembre 2026
 - Installazione: caricare il nuovo stemma (e gli schizzi RC6.1 se non
   ancora presenti) nella cartella assets, poi sostituire i file di radice.
   Nessuna modifica ad Apps Script o Firebase. Aggiorna applicazione online.
+
+RC7 — 9 dicembre 2026 — accesso e sicurezza
+- "Ricorda questo dispositivo" nella schermata di login, selezionato di default.
+  Firebase memorizza la sessione con IndexedDB oppure storage locale; deselezionando
+  si usa una sessione temporanea. Non vengono memorizzate password. Il login
+  Google resta necessario se la sessione non esiste, è scaduta o è stata chiusa.
+- Installazioni già autorizzate mantenute (stessi token, stesso registro, stessi ID);
+  il client riconosce le installazioni senza registrarle nuovamente. Nuove
+  installazioni: scelta esplicita, account approvato e login Google recente.
+- Revoca: non c'è più una nuova registrazione automatica; ogni nuova
+  registrazione dopo una revoca richiede autenticazione Google successiva alla
+  revoca. La revoca non disconnette gli altri dispositivi già autorizzati.
+  Il controllo hardware non è previsto: browser e PWA possono avere slot distinti.
+- Dispositivi: riconoscimento su server dell'installazione in uso, data
+  di registrazione e ultima attività (aggiornata al massimo ogni 20 minuti
+  al passaggio di una richiesta autorizzata; non è un rilevatore in tempo reale).
+  Anche il dispositivo corrente può essere revocato.
+- Revoca rilevata online alla richiesta protetta successiva, al rientro
+  nell'app o ai controlli periodici; invalidazione della cache consultabile dei
+  quattro archivi, blocco delle schermate, coda locale non pubblicata preservata
+  fino a nuova autorizzazione. Offline: cache fino a 7 giorni dall'ultima
+  verifica riuscita; dopo un diniego noto non si riapre offline. Le copie già
+  scaricate non possono essere revocate a distanza mentre si è offline.
+- Firebase: nessuna nuova regola, configurazione o collezione necessaria.
+  Il controllo installazioni si applica al backend Apps Script; il bootstrap
+  del proprio profilo/onboarding resta Firestore con le regole RC1 dedicate.
+  Le regole attualmente pubblicate non sono state verificate dal vivo.
+- Installazione: prima sostituire l'intero Lore200.gs (o Ravnash200.gs se
+  questo è il nome del file che contiene le stesse funzioni) con il file
+  RC7 completo. Non creare un secondo file. Lasciare Codice.gs, LibreriaRC3,
+  manifest e proprietà invariati. Aggiornare la distribuzione esistente
+  con una nuova versione, mantenendo lo stesso URL /exec.
+  Il doGet può continuare a indicare 2.0-RC1 (Codice.gs invariato).
+  Poi sostituire i cinque file di radice dello ZIP GitHub; nessun asset da
+  ricaricare. Cache 200rc7. Selezionare Aggiorna applicazione online.
+- Test: 11 suite locali di regressione incluse prove simulate server/client;
+  sintassi verificata, preservate tutte le immagini, i dati e i contenuti
+  RC6.2. Browser reale non disponibile nell'ambiente di test; verifica
+  autenticazione Google reale, Safari/iPhone, Android e PC ancora necessaria.

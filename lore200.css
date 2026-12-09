@@ -145,3 +145,6 @@ body:has(#protectedApp:not([hidden]) .loreWheelScreen204){height:100dvh;overflow
 .morkerSource207{font-size:12px;line-height:1.45;color:var(--muted,#b4bdb4)}
 
 @media (min-width:330px){.morkerBaruvan207{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);column-gap:9px;text-align:left}.morkerBaruvan207>strong,.morkerBaruvan207>p{grid-column:1}.morkerBaruvan207 .morkerMega207{grid-column:2;grid-row:1 / span 2;align-self:center;border-left:1px solid #8c754a;padding-left:9px}}
+
+/* RC7 device settings */
+.deviceRow207{display:grid;gap:6px;padding:12px;margin:8px 0;border:1px solid #8c754a;border-radius:10px;background:#1a2a2a}.deviceRow207 small{color:#d2c8a9}.deviceRow207 button{justify-self:start}
