@@ -320,3 +320,12 @@ RC7 — 9 dicembre 2026 — accesso e sicurezza
   cache quota/restore/revoca, 1036 ricette simulate e link diretti);
   sintassi tutti i JS e backend verificata. Chromium non avviabile in
   questo ambiente; nessun test live su smartphone o backend pubblicato.
+
+2.0 RC8 — COMPLETAMENTO FUNZIONALE (10 dicembre 2026)
+- Aggiornare solo il file Apps Script Lore200/Ravnash200 già presente con Lore200-RC8.gs.txt. Non creare un secondo file, non modificare Codice.gs, non cambiare URL, non modificare Firebase. Salvare e aggiornare la distribuzione esistente a una nuova versione.
+- Estrarre Dromaya-Ravnash-2.0-RC8-GitHub.zip e sostituire i file nella radice di GitHub; non caricare il file Apps Script. Nessun asset da sostituire; le pose 1–40 e la grafica restano inalterate.
+- Aprire l'app, Impostazioni > Aggiorna applicazione. Controllare "Versione 2.0 RC8".
+- Solo amministratore: Impostazioni > Libreria RC8 e integrazione Drive > Aggiorna contenuti RC8. Leggere l'anteprima e premere Inserisci le nuove schede; 12 schede previste, al netto di quelle già presenti. Non sovrascrive né ripristina schede eliminate.
+- Per Drive: Controlla integrazione Drive mostra cartelle e presenza del controllo orario; Predisponi cartelle mancanti è facoltativo e non importa documenti. Le nuove sezioni della Guida si consultano tramite Confronta Guida al buon Ravnash, sempre con anteprima e conferma; non vengono mai importate schede riservate. Nessun nuovo trigger installato automaticamente.
+- Verificare ricerca universale (anche per descrizioni e Alium), Confronta opere/abilità, Regolamento, Pianificatore PX, Quiz, quattro Accademie e fonti dell'archivio. I manuali restano consultabili offline dopo importazione locale.
+- Verifiche automatiche: test di regressione e RC8 in ambiente simulato; collaudo con accesso Google reale e smartphone ancora da eseguire dopo l'installazione.
