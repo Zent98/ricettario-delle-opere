@@ -74,8 +74,8 @@ function guided(steps,{title='Guida',finish=null,finishLabel='Termina',kind='hom
  const card=node('div','guideCard208');const header=node('div','guideHeader208');
  const h=node('strong');header.append(h);
  const body=node('p','guideText208'),footer=node('div','guideFooter208');
- const counter=node('small','guideCount208'),prev=node('button','guideControl208','‹'),next=node('button','guideControl208','Avanti'),skip=node('button','guideControl208 guideSkip208','Salta');
- prev.type=next.type=skip.type='button';prev.setAttribute('aria-label','Vignetta precedente');next.setAttribute('aria-label','Avanti');footer.append(counter,prev,next,skip);card.append(header,body,footer);d.append(halo,arrow,avatar,card);
+ const counter=node('small','guideCount208'),more=node('button','guideControl208',finishLabel),skip=node('button','guideControl208 guideSkip208','Salta');
+ more.type=skip.type='button';more.hidden=true;footer.append(counter,more,skip);d.setAttribute('aria-description','Tocca la vignetta o lo schermo per proseguire.');card.append(header,body,footer);d.append(halo,arrow,avatar,card);
  document.body.append(d);let i=0,closed=false,frame=0;
  function close(){if(closed)return;closed=true;cancelAnimationFrame(frame);observer.disconnect();window.removeEventListener('resize',schedule);window.removeEventListener('scroll',schedule);window.visualViewport?.removeEventListener('resize',schedule);window.visualViewport?.removeEventListener('scroll',schedule);d.remove();if(activeBefore?.isConnected)activeBefore.focus({preventScroll:true});if(onClose)onClose()}
  function move(delta){if(delta===1&&i===steps.length-1){close();if(finish)finish();return}i=clamp(i+delta,0,steps.length-1);draw()}
@@ -100,18 +100,18 @@ function guided(steps,{title='Guida',finish=null,finishLabel='Termina',kind='hom
  }
  function schedule(){cancelAnimationFrame(frame);frame=requestAnimationFrame(layout)}
  function draw(){
-  const [selector,name,description,prepare]=steps[i];if(prepare)prepare();initialScreen=app.querySelector('#main')?.firstElementChild;if((kind==='page'||kind==='section')&&selector){const target=app.querySelector(selector);const r=target?.getBoundingClientRect();if(r&&(r.top<8||r.bottom>innerHeight-8))target.scrollIntoView({block:'center',behavior:'instant'})}h.textContent=name;body.textContent=description;body.scrollTop=0;counter.textContent=(i+1)+'/'+steps.length;prev.hidden=true;next.textContent=i===steps.length-1?finishLabel:'Avanti';next.setAttribute('aria-label',next.textContent);
+  const [selector,name,description,prepare]=steps[i];if(prepare)prepare();initialScreen=app.querySelector('#main')?.firstElementChild;if((kind==='page'||kind==='section')&&selector){const target=app.querySelector(selector);const r=target?.getBoundingClientRect();if(r&&(r.top<8||r.bottom>innerHeight-8))target.scrollIntoView({block:'center',behavior:'instant'})}h.textContent=name;body.textContent=description;body.scrollTop=0;counter.textContent=(i+1)+'/'+steps.length;more.hidden=!(finish&&i===steps.length-1&&finishLabel!=='Termina');
   const src='assets/ravnash-guide-'+(1+(pose+i)%40)+'.webp';avatar.src=src;layout();
  }
- prev.onclick=e=>{e.stopPropagation();move(-1)};next.onclick=e=>{e.stopPropagation();move(1)};skip.onclick=e=>{e.stopPropagation();close();if(finishOnSkip&&finish)finish()};
- d.onclick=e=>{if(e.target===d||e.target===avatar||e.target===halo||e.target===arrow||e.target===h)move(1)};
+ more.onclick=e=>{e.stopPropagation();move(1)};skip.onclick=e=>{e.stopPropagation();close();if(finishOnSkip&&finish)finish()};
+ d.onclick=e=>{if(!e.target.closest('button'))move(1)};
  // Keep gestures on the tutorial, not on the screen beneath it. Only the text can scroll.
  for(const event of ['touchmove','wheel'])d.addEventListener(event,e=>{if(!body.contains(e.target))e.preventDefault()},{passive:false});
- d.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();close()}else if(e.key==='ArrowRight'){e.preventDefault();move(1)}else if(e.key==='ArrowLeft'){e.preventDefault();move(-1)}else if(e.key==='Tab'){const buttons=[...footer.querySelectorAll('button:not([hidden])')];const n=buttons.indexOf(document.activeElement);e.preventDefault();(buttons[(n+(e.shiftKey?-1:1)+buttons.length)%buttons.length]||next).focus({preventScroll:true})}};
+ d.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();close()}else if(e.key==='ArrowRight'||(e.key==='Enter'||e.key===' ')&&e.target===d){e.preventDefault();move(1)}else if(e.key==='ArrowLeft'){e.preventDefault();move(-1)}else if(e.key==='Tab'){const buttons=[...footer.querySelectorAll('button:not([hidden])')];const n=buttons.indexOf(document.activeElement);e.preventDefault();(buttons[(n+(e.shiftKey?-1:1)+buttons.length)%buttons.length]||skip).focus({preventScroll:true})}};
  const observer=new MutationObserver(()=>{if(app.hidden||app.querySelector('#main')?.firstElementChild!==initialScreen||!d.isConnected){close();return}schedule()});
  observer.observe(app,{attributes:true,attributeFilter:['hidden'],childList:true,subtree:true});
  window.addEventListener('resize',schedule);window.addEventListener('scroll',schedule,{passive:true});window.visualViewport?.addEventListener('resize',schedule);window.visualViewport?.addEventListener('scroll',schedule);
- draw();if(!closed)next.focus({preventScroll:true});
+ draw();if(!closed)d.focus({preventScroll:true});
 }
 window.guide208={open:guided,plan,avatarSize,splitSteps};
 })();

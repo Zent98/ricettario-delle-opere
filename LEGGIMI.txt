@@ -283,3 +283,40 @@ RC7 — 9 dicembre 2026 — accesso e sicurezza
 - Ripristinato lo sbrilluccichio dei dialoghi ed esteso ai tocchi/click in tutta l'interfaccia web, anche offline. Non intercetta i comandi e non modifica il tutorial. Rispetta la preferenza di movimento ridotto. Non riguarda finestre esterne o controlli nativi del sistema.
 - Pacchetto cumulativo RC7.3: nove file nella radice GitHub; nessuna modifica a Firebase, Apps Script o assets. Richiede il server RC7.2. Cache 200rc74.
 - Verifica sul telefono: toccare Home, pulsanti, dialoghi e campi; controllare che l'effetto non impedisca le azioni.
+
+2.0 RC7.5 — DISPOSITIVI, AVVIO RAPIDO E ARCHIVIO (10 dicembre 2026)
+- Server: la lista delle installazioni deve includere current e lastSeen.
+  Il messaggio RC7 indica una risposta con il formato precedente. Il file
+  Lore200-RC7.5.gs.txt contiene l'intero backend Lore200/Ravnash200 già
+  corretto (inclusi suggerimenti RC7.2); non aggiungerlo come secondo file.
+  Nel progetto Apps Script collegato all'app sostituire integralmente solo
+  Lore200 (oppure Ravnash200, se così si chiama il file cumulativo).
+  Conservare Codice.gs, Libreria, appsscript.json, proprietà e dati.
+  Salvare -> Distribuisci -> Gestisci distribuzioni -> matita sulla
+  distribuzione attiva -> Versione: Nuova versione -> Distribuisci.
+  Conservare l'URL /exec esistente, non crearne uno nuovo. Il doGet può
+  ancora riportare RC1: la verifica utile è l'elenco Dispositivi autorizzati.
+  Non eseguire installazioni, importazioni o reset. Nessuna modifica Firebase.
+- Client: avvio dalla shell locale quando disponibile; una sessione Firebase
+  ripristinata e un archivio valido associato al dispositivo consentono
+  l'accesso immediato in consultazione. La verifica remota resta necessaria
+  e procede in background; scritture online solo dopo autorizzazione.
+  Cache per account con ripiego su IndexedDB se localStorage è pieno.
+  La revoca blocca l'accesso e invalida la copia locale; limite offline
+  invariato (7 giorni). Nessuna nuova autorizzazione automatica.
+- Tutte le vignette avanzano toccando il dialogo, l'avatar o lo schermo;
+  rimangono Salta, gli eventuali approfondimenti finali e la scintilla RC7.4.
+- Ricette tradizionali e Alium: 40 schede iniziali, altre in blocchi da 40
+  scorrendo o premendo Mostra altre ricette. Ricerca e filtri operano
+  su tutti i dati e i collegamenti diretti raggiungono anche schede lontane.
+  Nessun cambiamento ai dati, ai calcoli, ai preferiti o agli asset.
+- GitHub: estrarre lo ZIP RC7.5 GitHub e sostituire i nove file nella radice.
+  Non caricare il file server sul repository pubblico. Non toccare assets.
+  Attendere la pubblicazione, poi Impostazioni -> Aggiorna applicazione.
+  Dopo il primo avvio online, attendere il completamento della verifica;
+  se necessario Aggiorna ricerca una volta, poi chiudere e riaprire l'app
+  senza premere Esci. La spunta non sostituisce una sessione Firebase valida.
+- Collaudo locale: 14 suite automatiche (inclusi 468 scenari tutorial,
+  cache quota/restore/revoca, 1036 ricette simulate e link diretti);
+  sintassi tutti i JS e backend verificata. Chromium non avviabile in
+  questo ambiente; nessun test live su smartphone o backend pubblicato.
