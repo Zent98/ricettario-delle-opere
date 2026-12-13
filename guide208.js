@@ -21,7 +21,7 @@ function freeRects(bounds,obstacles){
 function arrowCandidates(target,bounds){
  if(!target||!intersects(target,bounds))return [null];
  const x=clamp((target.left+target.right)/2,bounds.left+12,bounds.right-12),y=clamp((target.top+target.bottom)/2,bounds.top+12,bounds.bottom-12);
- const a=[['down',rect(x-13,target.top-39,x+13,target.top-5)],['up',rect(x-13,target.bottom+5,x+13,target.bottom+39)],['right',rect(target.left-39,y-13,target.left-5,y+13)],['left',rect(target.right+5,y-13,target.right+39,y+13)]];
+ const a=[['down',rect(x-13,target.top-39,x+13,target.top-5)],['up',rect(x-13,target.bottom+5,x+13,target.bottom+39)]];
  return a.filter(([,r])=>inside(r,bounds)&&!intersects(r,target)).map(([dir,r])=>({dir,...r}));
 }
 function avatarSize(w,h){const aw=Math.floor(Math.min(188,w*.43,w>h?h*.30:188));return {aw,ah:Math.round(aw*440/360)}}
@@ -52,7 +52,7 @@ function plan(bounds,obstacles,target,options={}){
     const card=side==='above'?rect(x+(w-cw)/2,y,x+(w+cw)/2,y+ch):rect(x+(side==='right'?aw+gap:0),y+(h-ch)/2,x+(side==='right'?aw+gap:0)+cw,y+(h+ch)/2);
     const ax=side==='above'?x+(w-aw)/2:x+(side==='left'?cw+gap:0),ay=side==='above'?y+ch+gap:y+(h-ah)/2;
     const avatar=rect(ax,ay,ax+aw,ay+ah);
-    const score= -(desiredH-ch)*100-(preferred-cw)*18-Math.hypot(x+w/2-tx,y+h/2-ty)*1.5+(side!=='above'&&length<95?260:0);
+    const score=(arrow?.dir===(options.up?'up':'down')?450:0)-(desiredH-ch)*100-(preferred-cw)*18-Math.hypot(x+w/2-tx,y+h/2-ty)*1.5+(side!=='above'&&length<95?260:0);
     if(!best||score>best.score)best={score,card,avatar,arrow,side};
    }
   }
@@ -82,7 +82,7 @@ function guided(steps,{title='Guida',finish=null,finishLabel='Termina',kind='hom
  function layout(){
   if(closed)return;if(!app.isConnected||app.hidden){close();return}
   const obstacles=[];
-  const bounds=viewport(),step=steps[i],options={body:step[2],title:step[1],avatar:stableAvatar},fallback=kind==='wheel'?'.loreCenter200':kind==='home'?'.hero-title':kind==='page'?'#main h1':'.lorePage204 h1';
+  const bounds=viewport(),step=steps[i],options={up:kind==='home'&&/data-tab|personalHeader|search200|sectionHelp|brand/.test(step[0]),body:step[2],title:step[1],avatar:stableAvatar},fallback=kind==='wheel'?'.loreCenter200':kind==='home'?'.hero-title':kind==='page'?'#main h1':'.lorePage204 h1';
   const element=app.querySelector(step[0]||fallback);let target=fromEl(element);
   if(!target||!intersects(target,bounds))target=fromEl(app.querySelector(fallback))||fromEl(app.querySelector('#sectionHelp101'));
   if(!target||!intersects(target,bounds))target=fromEl(app.querySelector('#sectionHelp101'));
@@ -100,7 +100,7 @@ function guided(steps,{title='Guida',finish=null,finishLabel='Termina',kind='hom
  }
  function schedule(){cancelAnimationFrame(frame);frame=requestAnimationFrame(layout)}
  function draw(){
-  const [selector,name,description,prepare]=steps[i];if(prepare)prepare();initialScreen=app.querySelector('#main')?.firstElementChild;if((kind==='page'||kind==='section')&&selector){const target=app.querySelector(selector);const r=target?.getBoundingClientRect();if(r&&(r.top<8||r.bottom>innerHeight-8))target.scrollIntoView({block:'center',behavior:'instant'})}h.textContent=name;body.textContent=description;body.scrollTop=0;counter.textContent=(i+1)+'/'+steps.length;more.hidden=!(finish&&i===steps.length-1&&finishLabel!=='Termina');
+  const [selector,name,description,prepare]=steps[i];if(prepare)prepare();initialScreen=app.querySelector('#main')?.firstElementChild;if((kind==='page'||kind==='section'||kind==='academy')&&selector){const target=app.querySelector(selector);const r=target?.getBoundingClientRect();if(r&&(r.top<8||r.bottom>innerHeight-8))target.scrollIntoView({block:'center',behavior:'instant'})}h.textContent=name;body.textContent=description;body.scrollTop=0;counter.textContent=(i+1)+'/'+steps.length;more.hidden=!(finish&&i===steps.length-1&&finishLabel!=='Termina');
   const src='assets/ravnash-guide-'+(1+(pose+i)%40)+'.webp';avatar.src=src;layout();
  }
  more.onclick=e=>{e.stopPropagation();move(1)};skip.onclick=e=>{e.stopPropagation();close();if(finishOnSkip&&finish)finish()};
