@@ -66,16 +66,17 @@ function position(el,r){if(!r){el.hidden=true;return}el.hidden=false;Object.assi
 function guided(steps,{title='Guida',finish=null,finishLabel='Termina',kind='home',pose=0,finishOnSkip=false,onClose=null}={}){
  if(!steps?.length||document.querySelector('.tour102')||document.querySelector('#protectedApp')?.hidden)return;
  steps=splitSteps(steps);
+ const poseIndices=steps.map((step,j)=>j===0||step[0]!==steps[j-1][0]?j:0);for(let j=1;j<steps.length;j++)if(steps[j][0]===steps[j-1][0])poseIndices[j]=poseIndices[j-1];
  const stableAvatar=avatarSize(document.documentElement.clientWidth-16,window.screen?.height-16||innerHeight-16);
  const app=document.querySelector('#protectedApp'),activeBefore=document.activeElement;let initialScreen=app?.querySelector('#main')?.firstElementChild;
  const d=node('div','tour102 guide208');d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label',title);d.tabIndex=-1;
  const arrow=node('div','guidePointer208'),halo=node('div','guideHalo208');arrow.setAttribute('aria-hidden','true');halo.setAttribute('aria-hidden','true');
- const avatar=node('img','guideAvatar208');avatar.alt='';
+ const avatar=node('img','guideAvatar208'),nextAvatar=node('img','guideAvatar208 guideNext211');avatar.alt=nextAvatar.alt='';nextAvatar.hidden=true;let poseTicket=0;const poseCache=new Map();for(let j=0;j<Math.min(steps.length,40);j++){const src='assets/ravnash-guide-'+(1+(pose+j)%40)+'.webp';const img=new Image();img.src=src;const ready=img.decode?img.decode().catch(()=>{}):Promise.resolve();poseCache.set(src,ready)}
  const card=node('div','guideCard208');const header=node('div','guideHeader208');
  const h=node('strong');header.append(h);
  const body=node('p','guideText208'),footer=node('div','guideFooter208');
  const counter=node('small','guideCount208'),more=node('button','guideControl208',finishLabel),skip=node('button','guideControl208 guideSkip208','Salta');
- more.type=skip.type='button';more.hidden=true;footer.append(counter,more,skip);d.setAttribute('aria-description','Tocca la vignetta o lo schermo per proseguire.');card.append(header,body,footer);d.append(halo,arrow,avatar,card);
+ more.type=skip.type='button';more.hidden=true;footer.append(counter,more,skip);d.setAttribute('aria-description','Tocca la vignetta o lo schermo per proseguire.');card.append(header,body,footer);d.append(halo,arrow,avatar,nextAvatar,card);
  document.body.append(d);let i=0,closed=false,frame=0;
  function close(){if(closed)return;closed=true;cancelAnimationFrame(frame);observer.disconnect();window.removeEventListener('resize',schedule);window.removeEventListener('scroll',schedule);window.visualViewport?.removeEventListener('resize',schedule);window.visualViewport?.removeEventListener('scroll',schedule);d.remove();if(activeBefore?.isConnected)activeBefore.focus({preventScroll:true});if(onClose)onClose()}
  function move(delta){if(delta===1&&i===steps.length-1){close();if(finish)finish();return}i=clamp(i+delta,0,steps.length-1);draw()}
@@ -94,14 +95,14 @@ function guided(steps,{title='Guida',finish=null,finishLabel='Termina',kind='hom
   if(!p){close();if(finishOnSkip&&finish)finish();return}
   position(halo,target&&inside(target,bounds)?pad(target,2):null);
   if(p.arrow){arrow.dataset.dir=p.arrow.dir;position(arrow,p.arrow)}else position(arrow,null);
-  position(card,p.card);position(avatar,p.avatar);d.dataset.side=p.side;
+  position(card,p.card);position(avatar,p.avatar);if(!nextAvatar.hidden)position(nextAvatar,p.avatar);d.dataset.side=p.side;
   d.classList.toggle('guideCompact208',p.card.height<140||p.card.width<200);
   d.classList.toggle('guideNarrow208',p.card.width<180);
  }
  function schedule(){cancelAnimationFrame(frame);frame=requestAnimationFrame(layout)}
  function draw(){
   const [selector,name,description,prepare]=steps[i];if(prepare)prepare();initialScreen=app.querySelector('#main')?.firstElementChild;if((kind==='page'||kind==='section'||kind==='academy')&&selector){const target=app.querySelector(selector);const r=target?.getBoundingClientRect();if(r&&(r.top<8||r.bottom>innerHeight-8))target.scrollIntoView({block:'center',behavior:'instant'})}h.textContent=name;body.textContent=description;body.scrollTop=0;counter.textContent=(i+1)+'/'+steps.length;more.hidden=!(finish&&i===steps.length-1&&finishLabel!=='Termina');
-  const src='assets/ravnash-guide-'+(1+(pose+i)%40)+'.webp';avatar.src=src;layout();
+  const src='assets/ravnash-guide-'+(1+(pose+poseIndices[i])%40)+'.webp';layout();const ticket=++poseTicket;nextAvatar.hidden=true;if(!avatar.getAttribute('src')){avatar.src=src;return}if(avatar.getAttribute('src')===src)return;const show=()=>{if(closed||ticket!==poseTicket)return;nextAvatar.src=src;nextAvatar.hidden=false;position(nextAvatar,{left:parseFloat(avatar.style.left),top:parseFloat(avatar.style.top),width:parseFloat(avatar.style.width),height:parseFloat(avatar.style.height)});nextAvatar.classList.remove('fade211');void nextAvatar.offsetWidth;nextAvatar.classList.add('fade211');setTimeout(()=>{if(!closed&&ticket===poseTicket){avatar.src=src;nextAvatar.hidden=true}},170)};Promise.resolve(poseCache.get(src)).then(show);
  }
  more.onclick=e=>{e.stopPropagation();move(1)};skip.onclick=e=>{e.stopPropagation();close();if(finishOnSkip&&finish)finish()};
  d.onclick=e=>{if(!e.target.closest('button'))move(1)};
