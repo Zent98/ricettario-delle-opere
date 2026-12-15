@@ -212,4 +212,40 @@ body:has(#protectedApp:not([hidden]) .loreWheelScreen204){height:100dvh;overflow
 .nav [data-tab=settings]{position:relative}
 .nav .featureBadge208{position:absolute;top:3px;right:4px;margin:0}
 
-.guide208 .guideNext211{z-index:2;opacity:0}.guide208 .guideNext211.fade211{animation:poseFade211 .16s ease-out forwards}@keyframes poseFade211{to{opacity:1}}@media(prefers-reduced-motion:reduce){.guide208 .guideNext211.fade211{animation:none;opacity:1}}
+
+/* RC10.3 — full viewport manual reader, independently scrollable and themed. */
+#protectedApp dialog.manualReader213{
+ position:fixed;inset:0;box-sizing:border-box;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:var(--panel,#19282a);color:var(--text,#efe4ca);overflow:hidden;
+}
+#protectedApp dialog.manualReader213[open]{display:flex;flex-direction:column}
+.manualReader213::backdrop{background:#101b1d}
+.manualHeader213{flex:none;padding:calc(10px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 10px max(12px,env(safe-area-inset-left,0px));border-bottom:1px solid #8c754a;background:var(--panel,#19282a)}
+.manualTop213{display:flex;align-items:center;gap:12px;max-width:950px;margin:auto}
+.manualTop213 h2{flex:1;min-width:0;margin:0;color:var(--gold,#d6b779);font:700 clamp(18px,4vw,25px)/1.15 Georgia,serif}
+.manualReader213 button,.manualReader213 select{min-height:42px;padding:8px 10px;border:1px solid #8c754a;border-radius:9px;min-width:0;font:inherit;color:inherit;background:var(--panel,#243536)}
+.manualTop213 button{flex:none;white-space:nowrap}
+.manualControls213{max-width:950px;margin:9px auto 0;display:grid;gap:7px}
+.manualNav213,.manualActions213{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:8px}
+.manualActions213{grid-template-columns:repeat(2,minmax(0,1fr))}
+.manualNav213 select{width:100%;text-overflow:ellipsis}
+.manualReader213 button[aria-pressed=true]{color:#111b1d;background:var(--gold,#d6b779)}
+.manualStatus213{max-width:950px;margin:8px auto 0;font-size:12px;line-height:1.35;color:inherit;opacity:.82}
+.manualScroll213{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 max(12px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));scrollbar-gutter:stable}
+.manualArticle213{max-width:850px;margin:auto;font-size:16px;line-height:1.58;overflow-wrap:anywhere}
+.manualPage213{padding:16px 0 24px;border-bottom:1px solid #8c754a66}
+.manualChapter213{font:700 clamp(21px,5vw,30px)/1.2 Georgia,serif;color:var(--gold,#d6b779);margin:0 0 12px}
+.manualPageNumber213{font-size:12px;font-weight:600;opacity:.77;margin:0 0 13px;border-bottom:1px solid #8c754a55;padding-bottom:5px}
+.manualArticle213 p{margin:0 0 12px;white-space:normal}
+.manualTable213{max-width:100%;overflow-x:auto;margin:12px 0 18px;border:1px solid #8c754a88;border-radius:10px}
+.manualTable213 table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.45}
+.manualTable213 td,.manualTable213 th{padding:9px;vertical-align:top;border:1px solid #8c754a55;text-align:left;overflow-wrap:normal}
+.manualTable213 th{color:var(--gold,#d6b779);font-weight:650}
+.manualTable213 p:last-child{margin:0}
+.manualAbility213{padding:13px;border:1px solid #8c754a88;border-radius:10px;margin:12px 0 16px}
+.manualAbility213 h3{margin:0 0 8px;color:var(--gold,#d6b779);font-size:17px}
+.manualAbility213 dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px;margin:0 0 12px;font-size:14px}
+.manualAbility213 dt{opacity:.82}.manualAbility213 dd{margin:0;font-weight:600}
+.manualImage213{width:100%;min-height:120px;aspect-ratio:595/842;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;background:#d9d3c7;border-radius:6px;overflow:hidden;color:#162325}
+.manualImage213 img{display:block;width:100%;height:auto;object-fit:contain}
+.manualImageStatus213{padding:12px;text-align:center}
+@media(min-width:700px){.manualControls213{grid-template-columns:1.4fr 1fr}.manualArticle213{font-size:17px}}
