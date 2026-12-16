@@ -1,4 +1,4 @@
-// RC10.3: native, offline, three-tome reader. No popup, PDF plug-in or account storage.
+// RC10.4: native, offline, three-tome reader. No popup, PDF plug-in or account storage.
 (()=>{
 'use strict';
 const names=['Tomo I — Regole fondamentali','Tomo II — Regole avanzate','Tomo III — Il mondo di Eos'];
@@ -18,6 +18,56 @@ function sourceSection(data,page,entry=''){
  const large=data.tome===3?({13:['Le fazioni',22],23:['Le Accademie',28]})[page]:data.tome===2?({9:['3. Le liste delle abilità',36],37:/^4\s|^4\.\s/.test(t)?['4. Le abilità di Accademia',52]:null,53:/^5(?:\.1)?\s|^5\.\s/.test(t)?['5. Lista incantesimi',63]:null})[page]:null;
  if(large)return {start:section.start,end:large[1],title:large[0]};
  return section;
+}
+function labelTitle(s){
+ const t=s.trim(),letters=[...t].filter(c=>c.toLowerCase()!==c.toUpperCase());
+ if(letters.filter(c=>c===c.toUpperCase()).length<letters.length*.75)return t;
+ return t.toLowerCase().replace(/^./u,x=>x.toUpperCase()).replace(/\b(png|px|pr|pg)\b/gi,x=>x.toUpperCase()).replace(/\b(solaris|eos|ellax|selis|alium)\b/gi,x=>x[0].toUpperCase()+x.slice(1)).replace(/nuove frontiere/gi,'Nuove Frontiere').replace(/dogma purpurea/gi,'Dogma Purpurea').replace(/caserma d[’']acciaio/gi,'Caserma d’Acciaio').replace(/loggia di cristallo/gi,'Loggia di Cristallo');
+}
+function indexEntries(data){
+ const rows=window.rulesIndex200||[];
+ if(data.tome===3){
+  let group='';
+  return rows.filter(r=>r.tome===3&&r.kind==='Ambientazione').map(r=>{
+   const title=r.title,main=['EOS','IL REGNO DI SOLARIS','LE FAZIONI','LE ACCADEMIE','IL CULTO DELLA LUCE','LA TEOCRAZIA DI ELLAX'].includes(title);
+   if(main)group=title;
+   return {page:r.page,title:labelTitle(title),number:'',depth:main?0:1,group,raw:title}
+  });
+ }
+ return rows.filter(r=>r.tome===data.tome&&r.kind==='Capitolo').map(r=>{
+  const m=r.title.match(/^(\d+(?:\.\d+)*)(?:\.)?\s+(.+)$/);
+  return {page:r.page,title:labelTitle(m?.[2]||r.title),number:m?.[1]||'',depth:(m?.[1].split('.').length||1)-1,group:m?.[1].split('.')[0]||r.title,raw:r.title}
+ });
+}
+function makeIndex(data,onChoose,{page=0,compact=false}={}){
+ const index=el('div',null,'manualIndex214'),entries=indexEntries(data);
+ let shown=entries;
+ if(data.tome===1&&page===3)shown=entries.filter(x=>x.number!=='6.2'&&x.number!=='6.3'&&Number(x.group)<=6);
+ if(data.tome===1&&page===4)shown=entries.filter(x=>x.number==='6.2'||x.number==='6.3'||Number(x.group)>6);
+ for(const key of [...new Set(shown.map(x=>x.group))]){
+  const group=shown.filter(x=>x.group===key).sort((a,b)=>a.page-b.page),main=entries.find(x=>x.group===key&&x.depth===0)||group[0],rest=group.filter(x=>x!==main);
+  const card=el('section',null,'manualIndexGroup214');
+  const buttonRow=(r,primary)=>{
+   const b=button('',()=>onChoose(r.page,r.raw));b.className='manualIndexRow214'+(primary?' manualIndexPrimary214':'');
+   if(r.number)b.append(el('span',r.number,'manualIndexNumber214'));
+   b.append(el('span',r.title,'manualIndexText214'),el('span','p. '+r.page,'manualIndexPage214'));
+   b.setAttribute('aria-label',r.title+' — pagina '+r.page);
+   if(!primary)b.style?.setProperty('--index-depth',String(Math.min(r.depth,2)));
+   return b
+  };
+  if(group.includes(main))card.append(buttonRow(main,true));
+  else card.append(el('div',main.number+' '+main.title,'manualIndexContinuation214'));
+  if(rest.length){
+   const nested=el('div',null,'manualIndexChildren214');
+   for(const r of rest)nested.append(buttonRow(r,false));
+   if(compact){
+    const details=el('details',null,'manualIndexFold214');
+    details.append(el('summary',rest.length===1?'1 sottosezione':rest.length+' sottosezioni'),nested);card.append(details)
+   }else card.append(nested)
+  }
+  index.append(card)
+ }
+ return index;
 }
 function renderText(node,text){
  // PDF soft line wraps must not become forced line breaks on narrow phones.
@@ -67,11 +117,13 @@ window.openManualReader213=async(n,page,entry)=>{
  const content=el('div',null,'manualScroll213');content.tabIndex=0;
  const article=el('article',null,'manualArticle213');content.append(article);d.append(header,content);host.append(d);d.showModal();
  let observer=null,images=null,data=null,scope=null,full=false,mode='text',requested=1,renderId=0,activePage=1;
- const selector=el('select'),pageSelect=el('select');selector.setAttribute('aria-label','Sezione del manuale');pageSelect.setAttribute('aria-label','Vai alla pagina');
+ const pageSelect=el('select');pageSelect.setAttribute('aria-label','Vai alla pagina');let showingIndex=false,indexScroll=0;
+ const indexButton=button('Indice',()=>{if(showingIndex){showingIndex=false;render(activePage);content.scrollTop=indexScroll;return}indexScroll=content.scrollTop;showingIndex=true;observer?.disconnect();renderId++;indexButton.textContent='Torna alla lettura';label.textContent='Indice del manuale';pageSelect.disabled=true;article.replaceChildren(makeIndex(data,chooseIndex,{compact:true}));content.scrollTop=0});
  const scopeButton=button('Manuale completo',()=>{full=!full;scope=getSection(data,activePage);render(activePage)}),
  visualButton=button('Pagina originale',()=>{mode=mode==='text'?'visual':'text';render(activePage)});
- const navigation=el('div',null,'manualNav213');navigation.append(selector,pageSelect);const actions=el('div',null,'manualActions213');actions.append(scopeButton,visualButton);
+ const navigation=el('div',null,'manualNav213');navigation.append(indexButton,pageSelect);const actions=el('div',null,'manualActions213');actions.append(scopeButton,visualButton);
  function option(select,value,title){const o=el('option',title);o.value=value;select.append(o)}
+ function chooseIndex(p,entry){showingIndex=false;if(!full)scope=sourceSection(data,p,entry);render(p)}
  function range(){return full?{start:1,end:data.pages.length,title:'Manuale completo'}:scope}
  function getActive(){
   const y=content.getBoundingClientRect().top+14;
@@ -83,7 +135,7 @@ window.openManualReader213=async(n,page,entry)=>{
   const a=article.querySelector('[data-page="'+p+'"]');if(!a)return;
   content.scrollTop+=a.getBoundingClientRect().top-content.getBoundingClientRect().top;activePage=p;pageSelect.value=String(p)
  }
- content.addEventListener('scroll',()=>{if(!data)return;activePage=getActive();pageSelect.value=String(activePage);if(full)selector.value=String(getSection(data,activePage).start)},{passive:true});
+ content.addEventListener('scroll',()=>{if(!data||showingIndex)return;activePage=getActive();pageSelect.value=String(activePage)},{passive:true});
  function imageData(){if(!images)images=fetchData(n,true).catch(e=>{images=null;throw e});return images}
  function imageBox(p,id){
   const box=el('div',null,'manualImage213'),message=el('p','Caricamento della pagina originale…','manualImageStatus213');
@@ -106,7 +158,7 @@ window.openManualReader213=async(n,page,entry)=>{
   observer?.disconnect();
   observer=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){observer.unobserve(entry.target);entry.target._loadManual213?.()}}},{root:content,rootMargin:'500px 0px'}):null;
   const r=range();target=Math.max(r.start,Math.min(r.end,target||r.start));
-  selector.value=String(getSection(data,target).start);pageSelect.replaceChildren();
+  showingIndex=false;indexButton.textContent='Indice';pageSelect.disabled=false;pageSelect.replaceChildren();
   for(let i=r.start;i<=r.end;i++)option(pageSelect,i,'Pagina '+i);
   scopeButton.textContent=full?'Solo questa sezione':'Manuale completo';
   visualButton.textContent=mode==='text'?'Pagina originale':'Testo leggibile';
@@ -121,6 +173,10 @@ window.openManualReader213=async(n,page,entry)=>{
    if(mode==='visual'||!p.text||p.text.length<70){
     if(mode==='text'&&p.text)renderText(section,p.text);
     section.append(imageBox(i,id));
+   }else if(i===3||(data.tome===1&&i===4)){
+    if(i===4)section.append(el('h3','Indice (continua)','manualIndexContinuation214'));
+    section.append(makeIndex(data,chooseIndex,{page:i}));
+    if(data.tome===3){const note=p.text.split(/ATTENZIONE!/i)[1];if(note){const box=el('aside',null,'manualIndexNote214');box.append(el('h3','Attenzione!'));renderText(box,note);section.append(box)}}
    }else{
     for(const b of p.blocks){if(b.type==='table')renderTable(section,b.rows);else renderText(section,b.text)}
    }
@@ -128,7 +184,6 @@ window.openManualReader213=async(n,page,entry)=>{
   }
   article.replaceChildren(frag);content.scrollTop=0;jump(target);
  }
- selector.onchange=()=>{const p=Number(selector.value);scope=getSection(data,p);if(full){jump(p)}else render(p)};
  pageSelect.onchange=()=>jump(Number(pageSelect.value));
  d.addEventListener('close',()=>{observer?.disconnect();images=null;d.remove();if(current===d)current=null},{once:true});
  const load=async()=>{
@@ -139,7 +194,6 @@ window.openManualReader213=async(n,page,entry)=>{
    requested=Number.isInteger(p)&&p>=1&&p<=data.pages.length?p:1;
    full=!(Number.isInteger(p)&&p>=1&&p<=data.pages.length);
    scope=sourceSection(data,requested,entry);
-   selector.replaceChildren();for(const s of data.sections)option(selector,s.start,s.title);
    controls.replaceChildren(navigation,actions);
    render(requested);
   }catch{if(d.open)article.replaceChildren(el('p','Il manuale non è disponibile. Aggiorna l’app con una connessione attiva, poi potrai leggerlo anche offline.'),button('Riprova',load))}
